@@ -1,22 +1,45 @@
-# Mapa conceptual del Universo Cinematográfico de Marvel
+# Universo Marvel compartido
 
-Mapa interactivo en español, en orden cronológico de la historia, con películas y series: héroes y poderes, villanos, relaciones, origen y evolución psicológica de los personajes, y una explicación de los bandos de Civil War. Incluye filtros (películas / series) y buscador por personaje. **Contiene spoilers.**
+Web en español con películas y series, grafo único de personajes, buscador de fichas, guía de maratón y clasificaciones separadas para Ariadna y Carolina.
 
-Proyecto de aficionados, sin relación con Marvel ni Disney. Marvel y sus personajes son marcas de sus propietarios.
+## 1. Configurar Firebase
 
-## Ver la web (GitHub Pages)
+1. Entra en https://console.firebase.google.com/ y crea un proyecto.
+2. En **Authentication → Sign-in method**, activa **Correo electrónico/contraseña**.
+3. En **Authentication → Users**, crea estos dos usuarios:
+   - `ariadnacarraleroblanco@gmail.com`
+   - `cllandrescrespo@gmail.com`
+4. Asigna a cada cuenta una contraseña privada. No uses una contraseña compartida ni publiques contraseñas en archivos de la web.
+5. En **Firestore Database**, crea una base de datos en modo producción.
+6. En la configuración del proyecto, registra una aplicación web y copia la configuración que Firebase proporciona.
+7. Pega esos valores en `firebase-config.js`, sustituyendo los textos `PEGA_AQUI...` y `TU-PROYECTO`.
+8. En Firebase → Firestore → Rules, publica el contenido de `firestore.rules`.
 
-1. Sube este proyecto a un repositorio de GitHub.
-2. Ve a **Settings → Pages**.
-3. En *Build and deployment*, elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
-4. Guarda. En uno o dos minutos la web estará en `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
+Las reglas solo permiten leer y escribir el documento compartido a las dos direcciones autorizadas. No cambies esas reglas por `allow read, write: if true`.
 
-## Añadir imágenes
+## 2. Publicar la web para que podáis entrar las dos
 
-Cada personaje muestra un avatar con sus iniciales. Para poner una imagen propia, guarda un `.jpg` en `imagenes/` con el nombre indicado en [`imagenes/LEEME.md`](imagenes/LEEME.md).
+La web es estática y puede alojarse en GitHub Pages:
 
-## Estructura
+1. Crea un repositorio nuevo en GitHub.
+2. Sube **todos** los archivos de esta carpeta (`index.html`, `firebase-config.js`, `firestore.rules`, `README.md` y `.nojekyll`).
+3. En GitHub, abre **Settings → Pages**.
+4. En *Build and deployment*, selecciona **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
+5. Guarda. GitHub mostrará una dirección parecida a `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/`.
+6. En Firebase Authentication → Settings → Authorized domains, añade el dominio `TU-USUARIO.github.io`.
+7. Comparte esa dirección con Ariadna. Las dos entráis con vuestro correo y la contraseña privada configurada para cada cuenta.
 
-- `index.html`: toda la web (HTML, CSS y datos).
-- `imagenes/`: imágenes opcionales de personajes.
-- `.nojekyll`: hace que GitHub Pages sirva los archivos tal cual.
+## 3. Qué se sincroniza
+
+- Películas y series marcadas como vistas y por repasar: compartidas.
+- Valoraciones: separadas por cuenta.
+- Ranking de Ariadna y ranking de Carolina: independientes.
+- La sincronización se realiza mediante un documento de Firestore en tiempo real.
+
+Sin iniciar sesión, la web funciona en modo local en ese navegador; esos cambios no se comparten.
+
+## 4. Contenido Marvel
+
+Se han añadido **Spider-Man: Brand New Day** y **Vengadores: Doomsday**. Las fichas de estas películas distinguen los datos confirmados de los detalles de argumento que todavía no conviene inventar. La base se puede ampliar editando `index.html`.
+
+Proyecto de aficionados, sin relación con Marvel, Disney o Sony.
