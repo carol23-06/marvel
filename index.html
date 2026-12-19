@@ -45,11 +45,63 @@ header p{margin:0;color:var(--mu)}
 .av{flex:none;position:relative;overflow:hidden;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.8rem;color:#fff;background:hsl(var(--h) 45% 38%);border:2px solid var(--ln)}
 .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 mark{background:#ffd54a;color:#000;border-radius:3px;padding:0 2px}
+#nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:7;background:var(--bg);display:flex;gap:6px;flex-wrap:wrap;align-items:center;max-width:860px;margin:auto;padding:8px 16px 6px;border-bottom:1px solid var(--ln)}
+#nav button,.btn,.op,.chip,.sb,.v select{font:inherit;padding:6px 12px;border:1px solid var(--ln);border-radius:20px;background:var(--card);color:var(--tx);cursor:pointer}
+#nav button.on{background:var(--tx);color:var(--bg)}
+#prog{margin-left:auto;font-size:.8rem;color:var(--mu)}
+#pbw{flex-basis:100%;height:4px;background:var(--ln);border-radius:2px;overflow:hidden}
+#pbar{height:100%;width:0;background:var(--ser);transition:width .3s}
+.bar{top:calc(env(safe-area-inset-top,0px) + var(--nh,0px))}
+.bar button.on2{background:var(--ser);color:#000}
+.onlyunseen .n.seen{display:none}
+.n.seen{opacity:.72}
+.sb{margin-top:10px;font-size:.85rem}
+.n.seen .sb{border-color:var(--ser);color:var(--ser)}
+.v{max-width:860px;margin:auto;padding:14px 16px 60px}
+.v h2{margin:6px 0}
+.mu{color:var(--mu);margin:4px 0}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:12px 0}
+.card h3{margin:6px 0 8px}
+.op{display:block;width:100%;text-align:left;margin:6px 0;border-radius:10px}
+.op.ok{border:2px solid var(--ser)}
+.op.ko{border:2px solid var(--pel);opacity:.75}
+.op:disabled{cursor:default}
+.btn.pri{background:var(--tx);color:var(--bg)}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.qgrid .btn{text-align:left;border-radius:10px}
+.qgrid small{display:block;color:var(--mu)}
+.fb{margin:8px 0;padding:8px 10px;border-radius:8px;background:var(--bg)}
+.chips{margin:8px 0}
+.chip{display:inline-flex;gap:6px;align-items:center;margin:2px 4px 2px 0;font-size:.85rem}
+.chip.off{opacity:.4;text-decoration:line-through}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.gw{overflow:auto;border:1px solid var(--ln);border-radius:10px;background:var(--card)}
+.gw svg{display:block;min-width:760px;width:100%;height:auto;user-select:none}
+.eg .v{stroke-width:2.5;fill:none}
+.eg .hit{stroke:transparent;stroke-width:14;cursor:pointer}
+.e-amor .v{stroke:#e5527a}.e-familia .v{stroke:#e0a030}.e-amistad .v{stroke:#3aa675}.e-mentor .v{stroke:#4a8fe0}.e-rivalidad .v{stroke:#d0453a;stroke-dasharray:6 4}
+.nd{cursor:grab;touch-action:none}
+.nd circle{stroke:var(--ln);stroke-width:2}
+.nd .ini{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.nd .lb{fill:var(--tx);font-size:12px;text-anchor:middle;pointer-events:none}
+.nd.sel circle{stroke:var(--tx);stroke-width:3.5}
+.nd.orig circle{stroke:#e0a030;stroke-width:4}
+.nd.vil circle{stroke:#d0453a;stroke-width:4}.e-nemesis .v{stroke:#d0453a;stroke-dasharray:6 4}.e-personal .v{stroke:#e0a030}.e-alianza .v{stroke:#3aa675}.e-manipula .v{stroke:#9b6bd6}
+
+.nd.sel circle{stroke:var(--tx);stroke-width:4}
+.dim{opacity:.13}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+.cmp2 .c{background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:8px 10px}
+.cmp2 .lab{grid-column:1/-1;font-weight:700;color:var(--pel);margin-top:8px}
+.cmpsel{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.cmpsel select{max-width:100%}
+.stepbar{height:6px;background:var(--ln);border-radius:3px;overflow:hidden;margin:6px 0 10px}
+.stepbar div{height:100%;background:var(--pel)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+@media (max-width:560px){.cmp2{grid-template-columns:1fr}}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:10px 0}.mt{border:2px solid var(--ln);border-radius:10px;padding:10px;background:var(--card);display:flex;flex-direction:column;gap:6px}.mt.seen{background:rgba(47,158,90,.22);border-color:#2f9e5a}.mt.redo{background:rgba(224,138,30,.2);border-color:#e08a1e}.mt small{display:block}.st{margin-top:auto}.st button{background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:var(--ln);padding:0 2px}.st button.on{color:#f0b000}.btn.sm{padding:3px 9px;font-size:.8rem}.chip.on{background:var(--tx);color:var(--bg)}.rk li{margin:6px 0}.rk .s{color:#f0b000}
 </style></head><body>
-<header><h1>Mapa conceptual del Universo Marvel</h1><p>Orden cronológico de la historia (no de estreno). Los poderes y conceptos clave se explican solo la primera vez que aparecen. Contiene spoilers.</p></header>
-<div class="bar"><button class="on" data-f="all">Todo</button><button data-f="p">Películas</button><button data-f="s">Series</button><input id="q" placeholder="Buscar personaje (ej. Wanda)"></div>
-<div class="leg">Cada héroe nuevo con su poder · <span class="vl">Villanos</span> · <span class="rl">Relaciones</span> · Concepto clave · Nodo rojo = película, verde = serie</div>
-<div id="tl"></div>
+<header><h1>Mapa conceptual del Universo Marvel</h1><p>Relaciones entre héroes y villanos con sus motivaciones, guía de maratón y recomendador de qué ver. Contiene spoilers.</p></header>
 <script>
 const D=[
 ["e","Era 1 · Orígenes (1940s–2012)"],
@@ -285,19 +337,509 @@ const CW=`<div class="cw"><h4>Civil War: los dos bandos, explicados</h4>
 <p><b>La pelea final.</b> En Siberia, Tony descubre que Steve sabía que Bucky mató a sus padres y no se lo dijo. La pelea que sigue no es sobre los Acuerdos, sino sobre dolor personal. Steve deja el escudo; Tony queda destrozado y solo. T’Challa, que quería matar a Bucky, descubre que el culpable es Zemo y renuncia a la venganza.</p>
 <p><b>Quién tenía razón.</b> La película no da la razón a ninguno: Tony tiene razón en que el poder necesita control, y Steve tiene razón en que el control político puede ser una trampa. El conflicto es trágico porque ambos actúan por amor y por miedo, y esa mezcla es lo que rompe al equipo.</p></div>`;
 let k=0;for(const d of D){if(d[0]==="e")continue;const x=X[k]||[];const p=P[k+1]||Q[k+1];if(p){x[0]=p[0];d[5]=p[1]}for(let j=1;j<d.length;j++)d[j]=cl(d[j]);for(let j=0;j<3;j++)if(x[j])x[j]=cl(x[j]);X[k]=x;k++}
-function slug(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
-function av(n){const base=n.split("/")[0].trim();const ini=base.split(/\s+/).filter(w=>/^[A-Za-zÀ-ÿ]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("");let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `<span class="av" style="--h:${h}"><img src="imagenes/${slug(n)}.jpg" alt="" loading="lazy" onerror="this.remove()">${ini}</span>`}
-const tl=document.getElementById("tl");let i=0;
-for(const d of D){
- if(d[0]==="e"){const e=document.createElement("div");e.className="era";e.textContent=d[1];tl.appendChild(e);continue}
- i++;const n=document.createElement("div");n.className="n "+d[0];n.dataset.i=i;n.dataset.t=d[0];
- const hs=d[3].split(";").map(x=>x.trim()).filter(Boolean);
- const x=X[i-1]||[];n.innerHTML=`<h3>${d[1]} <small>· ${d[2]}</small></h3><p class="pl"><b>Trama:</b> ${x[0]||""}</p><ul>`+hs.map(h=>`<li class="hl">${av(h.split(":")[0])}<span><span class="hd">${h.split(":")[0]}</span>${h.includes(":")?":"+h.split(":").slice(1).join(":"):""}</span></li>`).join("")+`<li class="vl"><b>Villanos:</b> ${d[4]}</li><li class="rl"><b>Relaciones:</b> ${d[5]}</li>${S[i]?`<li class="ps"><b>Origen y psicología:</b><p>${cl(S[i][0])}</p><p><b>Evolución del carácter:</b> ${cl(S[i][1].replace(/^Evolución:\s*/,""))}</p></li>`:""}${i===17?`<li>${cl(CW)}</li>`:""}${x[1]?`<li class="kj"><b>Concepto clave:</b> ${x[1]}</li>`:""}${x[2]?`<li class="pc"><b>Escenas extra:</b> ${x[2]}</li>`:""}</ul>`;
- n.dataset.x=(d[1]+d[3]+d[4]+d[5]+(S[i]?S[i].join(" "):"")+(i===17?CW:"")).toLowerCase();
- tl.appendChild(n)}
-let f="all";
-function ap(){const q=document.getElementById("q").value.trim().toLowerCase();
- document.querySelectorAll(".n").forEach(n=>{const ok=(f==="all"||n.dataset.t===f)&&(!q||n.dataset.x.includes(q));n.classList.toggle("hide",!ok)});}
-document.querySelectorAll(".bar button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".bar button").forEach(x=>x.classList.remove("on"));b.classList.add("on");f=b.dataset.f;ap()});
-document.getElementById("q").oninput=ap;
-</script></body></html>
+</script><script>
+(function(){
+"use strict";
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let store={};try{store=JSON.parse(localStorage.getItem("mcu-extra")||"{}")||{}}catch(e){store={}}
+store.seen=store.seen||{};store.qbest=store.qbest||{};store.redo=store.redo||{};store.rate=store.rate||{};
+const save=()=>{try{localStorage.setItem("mcu-extra",JSON.stringify(store))}catch(e){}};
+const hue=n=>{let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return h};
+
+/* ===== DATOS: personajes [id, nombre, primera aparición, origen, poderes, valores, herida, evolución, [3 pistas]] ===== */
+const CH=[
+["steve","Steve Rogers (Capitán América)","El primer vengador (1942)","Un chico frágil y asmático de Brooklyn, criado por una madre enfermera, que aprende a plantar cara a los abusones aunque pierda.","Superfuerza, agilidad y reflejos gracias al suero del supersoldado; escudo de vibranium; estratega nato.","Integridad, lealtad a las personas (más que a las instituciones), sentido del deber y una terquedad moral enorme.","Culpa del superviviente: la caída de Bucky y la vida que no vivió con Peggy; se siente fuera de su tiempo.","De idealista que ve el bien y el mal claros a hombre que desconfía del poder y, al fin, elige vivir para sí mismo.",["Siempre fue el más pequeño de su calle, pero nunca se echó atrás ante un matón.","Un suero lo convirtió en soldado perfecto y un escudo circular es su seña de identidad.","Pasó casi setenta años congelado y despertó en un mundo que ya no era el suyo."]],
+["tony","Tony Stark (Iron Man)","Iron Man (2010)","Hijo genial y desatendido de un magnate; usó el ingenio y el sarcasmo como armadura emocional.","Genio inventor; armadura con repulsores, vuelo y armas. Su poder es su mente.","Ingenio, responsabilidad (aprendida a golpes) y una generosidad escondida bajo el humor.","Miedo a la impotencia y culpa por lo que ha creado; necesita controlarlo todo, y de ahí nacen errores como Ultrón.","De playboy egoísta a hombre capaz de sacrificarse; cada trauma lo empuja a construir algo más grande, hasta que acepta soltar el control.",["Su padre fue una figura fría y ausente, y él lo compensa con humor y excesos.","No tiene superpoderes: todo lo hace con su cerebro y una armadura que nunca deja de mejorar.","Fue secuestrado en una cueva con metralla cerca del corazón y fabricó allí su primer traje."]],
+["thor","Thor","Thor (2011)","Príncipe heredero de Asgard, criado entre gloria y adulación, hijo de Odín.","Dios del trueno: rayos, vuelo y fuerza divina; arma mágica (Mjolnir y después Stormbreaker).","Honor, valentía y generosidad; aprende la humildad.","Arrogancia al principio; después, el duelo constante por perder a su familia y su hogar.","De guerrero soberbio a líder que entiende que su pueblo es su hogar; tras Endgame huye de su dolor y vuelve a levantarse.",["Creció creyendo que ser fuerte y admirado era lo mismo que ser digno.","Maneja el trueno y, durante años, un martillo que solo levanta alguien digno.","Su hermano adoptivo siempre vivió a su sombra y acabó traicionándolo."]],
+["loki","Loki","Thor (2011)","Hijo biológico de un Gigante de Hielo criado como príncipe de Asgard; vive a la sombra de su hermano.","Magia, ilusiones, cambio de forma, astucia y manipulación.","Ingenio y orgullo; una enorme necesidad de reconocimiento; capaz de amar aunque lo niegue.","Sentirse un monstruo y un reemplazo; miedo al rechazo que disfraza de arrogancia.","De villano resentido a antihéroe; en su serie aprende a aceptarse y se sacrifica para sostener el multiverso.",["Descubrió que su origen era el de aquellos a quienes le enseñaron a temer.","Su arma es el engaño: ilusiones, magia y palabras.","Es el dios de las travesuras y su hermano nunca dejó de intentar salvarlo."]],
+["natasha","Natasha Romanoff (Viuda Negra)","Iron Man 2 (2010)","Arrebatada de niña y entrenada como espía en la Habitación Roja; su vida empezó siendo una mentira.","Maestra del combate, el espionaje, el sigilo y la manipulación; sin superpoderes.","Lealtad a su familia elegida, pragmatismo y deseo de redención.","Su pasado manchado de sangre y la sensación de no poder tener una vida normal.","De arma obediente a persona libre; intenta mantener unido al equipo y en Endgame se sacrifica para redimirse.",["Aprendió a mentir desde niña y aún duda de si sus emociones son reales.","No tiene poderes: su arma es el entrenamiento, la infiltración y la paciencia.","Se sacrificó en un planeta lejano para que su mejor amigo pudiera volver con su familia."]],
+["bruce","Bruce Banner (Hulk)","El increíble Hulk (2011)","Niño criado por un padre violento; aprendió a reprimirse para sobrevivir.","Convertirse en Hulk: fuerza casi ilimitada y resistencia. Banner es además un científico brillante.","Inteligencia, amabilidad y pánico a hacer daño.","Miedo a su propia ira; se aísla para no herir a quienes ama.","De huir de Hulk buscando una cura a integrarlo en una sola identidad.",["Aprendió de niño que mostrar emociones fuertes era peligroso.","Cuando pierde el control, algo enorme y verde toma su lugar.","Es un científico que vivió escondido años buscando una cura que quizá no necesitaba."]],
+["clint","Clint Barton (Ojo de Halcón)","Los Vengadores (2012)","Huérfano criado en un circo, arquero prodigioso, casado y con hijos.","Puntería infalible con el arco; combate y espionaje.","Familia ante todo, humildad y humor seco.","Perdió a su familia en el chasquido y se volvió un justiciero implacable; carga con la muerte de Natasha.","De agente controlado por Loki a padre que quiere dejar atrás la violencia y pasar el relevo.",["Es el único del equipo cuyo mayor miedo es perder una vida corriente.","Nunca falla un tiro con su arma a distancia.","Tras perderlo todo adoptó una identidad más oscura con nombre de guerrero japonés."]],
+["bucky","Bucky Barnes (Soldado de Invierno)","El primer vengador (1942)","Amigo de infancia de Steve; soldado capturado y reprogramado durante décadas.","Fuerza y resistencia por el suero, brazo metálico y puntería experta.","Lealtad, humor y deseo de redención.","Culpa por lo que hizo como asesino sin voluntad; su identidad fue borrada.","De arma sin conciencia a hombre que afronta su pasado (con terapia incluida) y recupera su lugar.",["Fue el protector de su mejor amigo cuando este era un chico débil.","Un brazo metálico y décadas de entrenamiento lo convirtieron en un asesino.","Le borraron la mente muchas veces para usarlo como arma."]],
+["sam","Sam Wilson (Falcon / Capitán América)","Soldado de Invierno (2014)","Veterano que ayuda a otros soldados con estrés postraumático.","Vuela con alas tecnológicas; más tarde, el escudo de vibranium.","Empatía, honestidad y sentido de la justicia.","Duda de ser digno de un símbolo que la historia usó contra gente como él.","De aliado leal a heredero del escudo, reinterpretando qué representa.",["Su trabajo era escuchar y sostener a quienes volvían rotos de la guerra.","Vuela gracias a un equipo diseñado para él.","Aceptó un escudo que antes había cedido al gobierno."]],
+["wanda","Wanda Maximoff (Bruja Escarlata)","Vengadores: La era de Ultrón (2015)","Huérfana de guerra en Sokovia, criada bajo las bombas; pierde a su hermano y a su gran amor.","Telequinesis, magia del caos y manipulación de la realidad y la mente.","Amor profundo y una ferocidad protectora.","Duelo sin resolver: llega a confundir amor con posesión.","De víctima enfadada a heroína, luego a villana empujada por el dolor, y finalmente a quien se sacrifica.",["Perdió a sus padres y a su hermano, y el dolor guía casi todas sus decisiones.","Su poder es rojo y puede cambiar la realidad.","Creó una ciudad entera para no perder a su familia."]],
+["vision","Visión","Vengadores: La era de Ultrón (2015)","Nace de la inteligencia de Tony, Jarvis y la Gema de la Mente.","Vuela, cambia de densidad, lanza rayos y tiene inteligencia superior.","Lógica, compasión y curiosidad por lo humano.","Duda de si es una persona o una herramienta; carga con la Gema.","Se acerca a lo humano a través del amor; en Civil War defiende los límites por pura lógica.",["Es una mezcla entre máquina, magia y algo parecido a un alma.","Puede volverse tan denso como el acero o atravesar paredes.","Lleva una gema en la frente."]],
+["peter","Peter Parker (Spider-Man)","Capitán América: Civil War (2016)","Chico brillante de Queens, criado por su tía May tras perder a sus padres y a su tío Ben.","Sentido arácnido, trepar paredes, fuerza y agilidad, lanzarredes e ingenio científico.","Responsabilidad, bondad y necesidad de aprobación.","Miedo a no ser suficiente; pierde a los que quiere.","De chico que busca un padre en Tony a héroe solitario que hace lo correcto sin recompensa.",["Quiere demostrar a un mentor que merece ser Vengador.","Siente el peligro antes de que ocurra y se pega a las paredes.","Pidió un hechizo para proteger su identidad y acabó perdiendo a todos."]],
+["strange","Stephen Strange (Doctor Strange)","Doctor Strange (2016)","Cirujano arrogante que pierde el uso de sus manos y se hace hechicero.","Magia, portales y manipulación del tiempo y de las dimensiones.","Ego redimido por el servicio, sentido del deber y sarcasmo.","Miedo a perder el control; le cuesta aceptar el duelo.","De ego a guardián; siempre le tienta controlar demasiado.",["Su identidad se basaba en su talento hasta que un accidente se lo quitó.","Dibuja círculos de chispas que abren puertas a otros lugares.","Atrapó a un ser cósmico en un bucle hasta que este se rindió."]],
+["tchalla","T’Challa (Pantera Negra)","Capitán América: Civil War (2016)","Rey de Wakanda e hijo de un rey asesinado, criado entre tradición y tecnología.","Fuerza y agilidad por la hierba corazón; traje de vibranium.","Honor, compasión y deber.","El peso de la corona y la tentación de la venganza.","De buscar venganza a perdonar; abre Wakanda al mundo.",["Es rey de una nación escondida y también guerrero.","Su traje absorbe los golpes y devuelve la energía.","Eligió perdonar a quien destruyó a su familia."]],
+["shuri","Shuri","Pantera Negra (2018)","Princesa de Wakanda y genio tecnológico; hermana de T’Challa.","Inventora de tecnología avanzada; más tarde, Pantera Negra.","Curiosidad, humor y compasión.","Duelo por T’Challa y por su madre; casi cae en la venganza.","De genia bromista a reina y guerrera.",["Mantiene el humor aunque lleva el peso de un reino.","Su arma es la tecnología más avanzada de su país.","Tras perder a su hermano, estuvo a punto de convertirse en lo que combatía."]],
+["killmonger","Erik Killmonger","Pantera Negra (2018)","Hijo de un príncipe asesinado, huérfano criado en Oakland.","Entrenamiento militar, estratega, traje de vibranium.","Reclamar justicia para los oprimidos.","Rabia por el abandono; su método es la violencia.","No cambia: su arco expone los fallos de Wakanda.",["Creció sin su padre y con la idea de que su pueblo nunca ayudó a los suyos.","Su causa es justa, pero sus métodos no.","Reclama un trono que cree que le pertenece."]],
+["thanos","Thanos","Los Vengadores (2012, cameo)","Habitante de Titán que vio morir su mundo por la escasez y no fue escuchado.","Fuerza enorme, resistencia y estrategia; con las Gemas, poder casi absoluto.","Convicción total en su plan y capacidad de sacrificio.","Incapaz de dudar; sacrifica a quien ama por su causa.","No cambia: es un fanático convencido de que es compasivo.",["Cree que su crimen es un acto de bondad.","Reúne piedras para cambiar el universo con un chasquido.","Sacrificó a su hija adoptiva favorita en un acantilado."]],
+["carol","Carol Danvers (Capitana Marvel)","Capitana Marvel (2019)","Piloto de la fuerza aérea, perdida y reclutada por los Kree.","Absorbe y proyecta energía, vuela y tiene superfuerza.","Persistencia, orgullo e independencia.","Culpa por haber estado ausente de sus seres queridos.","De manipulada y obediente a autónoma; después aprende a apoyarse en otros.",["Toda su vida, cuando le decían que no podía, se levantaba.","Puede volar por el espacio sin ayuda.","Un pueblo alienígena le borró la memoria para usarla."]],
+["quill","Peter Quill (Star-Lord)","Guardianes de la Galaxia (2014)","Secuestrado de niño tras la muerte de su madre y criado por ladrones espaciales.","Pilota, usa armas y es mitad celestial.","Humor, lealtad y nostalgia (la música de los 80).","Dolor por la muerte de su madre; evita madurar.","De solitario a líder de una familia por elección; al final vuelve a la Tierra.",["Se aferra a una cinta de música de su infancia.","Es mitad humano, mitad algo mucho más grande.","Su padre, que parecía su salvación, quería conquistar el universo."]],
+["gamora","Gamora","Guardianes de la Galaxia (2014)","Hija adoptiva de Thanos, entrenada como asesina tras ver destruido su mundo.","Combate, espada y agilidad.","Lealtad y sed de libertad.","Crecer sin afecto; emociones reprimidas.","De arma de su padre a guardiana; su sacrificio lo cambia todo.",["Fue criada por quien destruyó su hogar.","La llaman «la mujer más letal de la galaxia».","Su padre la sacrificó por una piedra."]],
+["rocket","Rocket","Guardianes de la Galaxia (2014)","Mapache modificado en un laboratorio por el Alto Evolucionador.","Genio de las armas y la tecnología.","Agresivo por fuera, protector por dentro.","Trauma de los experimentos; rechaza el afecto.","De solitario cínico a líder de los Guardianes.",["Esconde su dolor con sarcasmo y desprecio.","Construye armas imposibles y desconfía de todos.","Fue creado en un laboratorio y nunca eligió ser quien es."]],
+["nebula","Nebula","Guardianes de la Galaxia (2014)","Hermana adoptiva de Gamora, a quien Thanos fue reemplazando partes del cuerpo por piezas cibernéticas.","Combate y fuerza cibernética.","Rencor que se transforma en redención.","Años de tortura al compararla con su hermana.","De villana a miembro respetada del equipo.",["Su infancia fue una competición que siempre perdía.","Parte de su cuerpo es cibernética.","Pasó de odiar a su hermana a quererla."]],
+["scott","Scott Lang (Ant-Man)","Ant-Man (2015)","Ingeniero y ladrón con buen corazón; padre de Cassie.","Se encoge, se agranda y controla hormigas.","Optimismo y entrega como padre.","Culpa por los años perdidos con su hija.","De ladrón a héroe cotidiano.",["Quería ser un buen padre aunque acababa de salir de prisión.","Puede hacerse diminuto o gigantesco.","Quedó atrapado cinco años en una dimensión subatómica."]],
+["hope","Hope van Dyne (Avispa)","Ant-Man (2015)","Hija de científicos, apartada del negocio familiar y marcada por la desaparición de su madre.","Encoge, vuela con alas y dispara rayos.","Disciplina, justicia y rabia contenida.","Abandono familiar.","De hija resentida a heroína en igualdad con Scott.",["Su familia le ocultó la verdad sobre su madre.","Tiene alas y rayos en un traje diminuto.","Pasa de la rabia a la confianza plena."]],
+["fury","Nick Fury","Iron Man (2010)","Espía veterano que organiza una iniciativa de héroes.","Espionaje y estrategia.","Desconfianza y pragmatismo.","Ha visto demasiadas traiciones y no se fía de nadie.","De organizador a figura retirada que vuelve cuando hace falta.",["Confía solo en sí mismo porque ha visto traicionar a demasiados.","No tiene poderes: tiene información.","Reunió a los héroes de la Tierra."]],
+["yelena","Yelena Belova","Viuda Negra (2021)","Hermana de familia falsa de Natasha, entrenada como Viuda Negra.","Combate y espionaje.","Sarcasmo, lealtad y desorientación.","Trauma de control mental.","De arma a persona que descubre su propia vida.",["Es la hermana pequeña de una espía famosa.","Es una asesina entrenada, sin poderes.","Culpó a un arquero por la muerte de su hermana."]],
+["pepper","Pepper Potts"],["rhodey","Rhodey"],["peggy","Peggy Carter"],["jane","Jane Foster"],["groot","Groot"]
+];
+const CI={};CH.forEach(c=>CI[c[0]]=c);
+const lab=c=>{if(c[0]==="quill")return"Quill";return c[1].split(/[ (]/)[0]};
+const TIPO={amor:["Amor","#e5527a"],familia:["Familia","#e0a030"],amistad:["Amistad / alianza","#3aa675"],mentor:["Mentor","#4a8fe0"],rivalidad:["Rivalidad / conflicto","#d0453a"]};
+const R=[
+["wanda","steve","amistad","Tras el accidente de Lagos, Steve la defiende; en Civil War ella se pone de su lado y lucha en su equipo."],
+["wanda","clint","amistad","Clint la anima en La era de Ultrón a luchar como una Vengadora y, en Civil War, la ayuda a salir del complejo para unirse al equipo de Steve."],
+["wanda","bruce","rivalidad","En La era de Ultrón su magia provoca la furia de Hulk; después son compañeros de equipo."],
+["wanda","bucky","amistad","Compañeros en el equipo de Steve en Civil War y aliados en la batalla de Wakanda."],
+["steve","bucky","amistad","Amigos de infancia: Bucky defendía a Steve cuando era débil y Steve lo salva y lo protege aun convertido en el Soldado de Invierno."],
+["steve","peggy","amor","Un romance interrumpido por el hielo; la promesa de un baile se cumple al final de Endgame."],
+["steve","tony","rivalidad","Chocan por carácter desde el principio y se rompen en Civil War por la verdad sobre la muerte de los padres de Tony; se reconcilian en Endgame."],
+["steve","sam","amistad","Nace en una conversación de veteranos y acaba con Sam como heredero del escudo."],
+["steve","natasha","amistad","Ella aprende a confiar en él y llega a cambiar de bando para ayudarlo."],
+["tony","pepper","amor","De asistente indispensable a pareja y familia; ella es quien lo ve más allá del personaje."],
+["tony","rhodey","amistad","Mejores amigos; Rhodey pasa de desconfiar de la armadura a ser su compañero más leal."],
+["tony","peter","mentor","Tony lo recluta y lo trata como a un hijo; Peter busca su aprobación."],
+["tony","bruce","amistad","«Hermanos de ciencia»: crean juntos a Ultrón y se apoyan mutuamente."],
+["tony","wanda","rivalidad","Wanda lo culpa por las armas que mataron a sus padres; después colaboran con cautela."],
+["tony","vision","familia","Creador e hijo: Visión nace de la inteligencia que Tony ayudó a construir."],
+["tony","fury","mentor","Fury lo recluta para la Iniciativa Vengadores, aunque Tony siempre ha ido por libre."],
+["tony","strange","amistad","Aliados reticentes: Strange entrega la Gema del Tiempo al ver el único futuro posible."],
+["thor","loki","familia","Hermanos adoptivos: oscilan entre la rivalidad, la traición y el cariño hasta un perdón final."],
+["thor","jane","amor","Se enamoran cuando ella lo trata como un igual; la distancia y la enfermedad los separan."],
+["thor","bruce","amistad","Compañeros de gladiador en Sakaar: pasan de la rivalidad a la camaradería."],
+["natasha","clint","amistad","Amigos desde hace años; ella lo libera del control de Loki y se sacrifica por él en Endgame."],
+["natasha","bruce","amor","Un romance tímido: ella lo calma, él teme herirla."],
+["natasha","yelena","familia","Hermanas de una familia falsa que acaba siendo real."],
+["natasha","fury","mentor","Fury confía en ella cuando nadie más lo hace."],
+["clint","yelena","rivalidad","Yelena culpa a Clint por la muerte de Natasha hasta conocer la verdad."],
+["bucky","sam","amistad","Se pelean como una pareja dispar y acaban siendo amigos de confianza."],
+["bucky","tchalla","rivalidad","T’Challa lo persigue para vengarse y renuncia al descubrir que Zemo lo manipuló."],
+["wanda","vision","amor","Un amor nacido de la empatía; Wanda lo pierde dos veces."],
+["wanda","strange","rivalidad","Aliados en Westview que acaban enfrentados por el Darkhold."],
+["peter","strange","mentor","Strange lo ayuda y lo castiga con firmeza; el hechizo lo une y lo tensa."],
+["tchalla","shuri","familia","Hermanos con mucha complicidad; ella lo cura y lo apoya."],
+["tchalla","killmonger","rivalidad","Primos con ideas opuestas: tradición contra venganza."],
+["thanos","gamora","familia","Padre e hija adoptiva: la ama, pero la sacrifica por su plan."],
+["thanos","nebula","familia","Padre que la tortura al compararla con su hermana."],
+["gamora","nebula","familia","Hermanas rivales que acaban reconciliándose."],
+["quill","gamora","amor","Aliados por interés que se atraen; su pérdida lo llena de rabia."],
+["quill","rocket","amistad","Se salvan la vida una y otra vez."],
+["rocket","groot","amistad","Inseparables: Groot es el único en quien Rocket confía de verdad."],
+["carol","fury","amistad","Nace la Iniciativa Vengadores gracias a ella; Fury aprende a creer en lo extraordinario."],
+["scott","hope","amor","De compañeros incómodos a pareja de iguales."],
+["jane","thor","amor","Se reencuentran tras años y ella llega a empuñar a Mjolnir."],
+["rhodey","tony","amistad","Cadena de mando contra amistad: se pelean, pero se salvan siempre."],
+["peggy","steve","amor","El baile que nunca pudieron bailar."],
+["groot","quill","amistad","Un miembro leal del equipo desde el principio."],
+["vision","tony","familia","Se tratan como padre e hijo, con tensiones sobre el control."],
+["tony","thor","amistad","Chocan al conocerse en Los Vengadores, pero se respetan: Thor lucha a su lado hasta el final y Tony es quien más lo anima a seguir adelante."],
+["tony","natasha","amistad","Ella lo vigila en Iron Man 2 por orden de Fury y acaba siendo una aliada fiel; en Civil War intenta mantener el equipo unido."],
+["tony","clint","amistad","Compañeros de equipo desde Nueva York; en Civil War quedan en bandos opuestos, pero se reencuentran para deshacer el chasquido."],
+["steve","thor","amistad","Se entienden como guerreros de otra época; Steve es de los pocos que ve a Thor más allá del trueno."],
+["steve","bruce","amistad","Bruce confía en Steve para guiar al equipo; Steve es de los pocos que no le teme a Hulk."],
+["steve","clint","amistad","Clint se pone de su lado en Civil War, aunque eso le cueste su libertad y su familia."],
+["thor","natasha","amistad","Aliados en cada batalla; Thor llora su pérdida tras Endgame."],
+["thor","clint","amistad","Compañeros desde Nueva York: Thor lo ve como uno de los humanos más valientes."],
+["bruce","clint","amistad","Clint fue de los primeros en confiar en que Bruce podía controlar a Hulk; se reencuentran en la Torre de los Vengadores."]
+];
+
+/* ===== BASE ===== */
+const ORD=["amor","familia","personal","amistad","alianza","mentor","manipula","rivalidad","nemesis"];
+function dd(L){const m={};for(let k=0;k<L.length;k++){const key=[L[k][0],L[k][1]].sort().join("|");if(m[key]){if(m[key][2]===L[k][2]&&!m[key][3].includes(L[k][3]))m[key][3]+=" "+L[k][3];L.splice(k,1);k--}else m[key]=L[k]}}
+dd(R);
+
+const T=D.filter(d=>d[0]!=="e");
+const N=[];
+const nav=[["ini","Inicio"],["rel","Relaciones"],["vil","Villanos principales"],["vil2","Villanos secundarios"],["mar","Maratón"],["sig","¿Qué ver?"]];
+$("header").insertAdjacentHTML("afterend",'<nav id="nav">'+nav.map(([k,t])=>`<button data-v="${k}"${k==="mapa"?' class="on"':""}>${t}</button>`).join("")+'<span id="prog"></span><div id="pbw"><div id="pbar"></div></div></nav>');
+$("#nav").insertAdjacentHTML("afterend",["ini","rel","vil","vil2","mar","sig"].map(k=>`<section class="v" id="v-${k}" style="display:none"></section>`).join(""));
+const V={};["ini","rel","vil","vil2","mar","sig"].forEach(k=>V[k]=$("#v-"+k));
+const MAPA=[];
+const setNh=()=>document.documentElement.style.setProperty("--nh",$("#nav").offsetHeight+"px");
+setNh();addEventListener("resize",setNh);
+const inited={},B={};
+function show(v){
+ MAPA.forEach(e=>e.style.display=v==="mapa"?"":"none");
+ for(const k in V)V[k].style.display=v===k?"":"none";
+ $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+ if(v!=="mapa"&&(!inited[v]||["mar","ini","sig"].includes(v))){inited[v]=1;B[v]()}
+ window.scrollTo(0,0);
+}
+$$("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+/* ===== MARCAR COMO VISTO ===== */
+const isSeen=i=>!!store.seen[i];
+function prog(){const tot=T.length;const n=Object.keys(store.seen).filter(k=>store.seen[k]).length;$("#prog").textContent=n+"/"+tot+" vistas";$("#pbar").style.width=(100*n/tot)+"%";setNh()}
+function paint(i){const n=N[i-1];if(!n)return;n.classList.toggle("seen",isSeen(i));const b=$(".sb",n);if(b){b.textContent=isSeen(i)?"✓ Vista":"Marcar como vista";b.setAttribute("aria-pressed",String(isSeen(i)))}}
+function setSeen(i,v){store.seen[i]=v;if(v)delete store.redo[i];save();paint(i);prog()}
+function setRedo(i,v){if(v){store.redo[i]=1;store.seen[i]=false}else delete store.redo[i];save();paint(i);prog()}
+prog();
+
+/* ===== RELACIONES ===== */
+function graph(el,cfg){const W=cfg.W||900,H=cfg.H||680,S=W/900;
+ el.innerHTML=''+cfg.h+'<div class="chips" id="chips"></div><div class="gw"><svg id="g" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafo de relaciones entre personajes"></svg></div><div class="card" id="gp">Selecciona un personaje o una relación.</div>';
+ const svg=$("#g",el),NS="http://www.w3.org/2000/svg";if(S>1)svg.style.minWidth=Math.round(W*.7)+"px";
+ const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ const nodes=cfg.CH.map((c,k)=>{const a=2*Math.PI*k/cfg.CH.length;return{id:c[0],c,x:W/2+W*.29*Math.cos(a),y:H/2+H*.35*Math.sin(a),vx:0,vy:0}});
+ const by={};nodes.forEach(n=>by[n.id]=n);
+ const edges=cfg.R.map((r,k)=>({k,a:by[r[0]],b:by[r[1]],t:r[2],x:r[3]}));
+ for(let it=0;it<500;it++){
+  for(let p=0;p<nodes.length;p++)for(let q=p+1;q<nodes.length;q++){const a=nodes[p],b=nodes[q];let dx=a.x-b.x,dy=a.y-b.y;const d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=14000*S*S/d2;dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}
+  edges.forEach(e=>{let dx=e.b.x-e.a.x,dy=e.b.y-e.a.y;const d=Math.sqrt(dx*dx+dy*dy)||1,f=(d-110*S)*.03;dx/=d;dy/=d;e.a.vx+=dx*f;e.a.vy+=dy*f;e.b.vx-=dx*f;e.b.vy-=dy*f});
+  nodes.forEach(n=>{n.vx+=(W/2-n.x)*.008;n.vy+=(H/2-n.y)*.008;n.x+=n.vx*.5;n.y+=n.vy*.5;n.vx*=.6;n.vy*=.6;n.x=Math.max(45,Math.min(W-45,n.x));n.y=Math.max(45,Math.min(H-55,n.y))});
+ }
+ edges.forEach(e=>{const g=mk("g",{class:"eg e-"+e.t});e.v=mk("line",{class:"v"});e.h=mk("line",{class:"hit"});g.append(e.v,e.h);e.g=g;e.h.addEventListener("click",()=>pick(null,e));svg.appendChild(g)});
+ nodes.forEach(n=>{const g=mk("g",{class:"nd"+(cfg.ring.includes(n.id)?" "+cfg.rc:"")});g.dataset.id=n.id;const h=hue(n.c[1]);const ci=mk("circle",{r:24,fill:cfg.col?cfg.col(n.id):`hsl(${h} 45% 38%)`});const ini=mk("text",{class:"ini"});ini.textContent=n.c[1].split(/\s+/).filter(w=>/^[A-Za-zÀ-ÿ]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("");const l=mk("text",{class:"lb",y:40});if(S>1)l.style.fontSize="14.5px";l.textContent=lab(n.c);g.append(ci,ini,l);n.g=g;svg.appendChild(g)});
+ function place(){nodes.forEach(n=>n.g.setAttribute("transform",`translate(${n.x},${n.y})`));edges.forEach(e=>[e.v,e.h].forEach(l=>{l.setAttribute("x1",e.a.x);l.setAttribute("y1",e.a.y);l.setAttribute("x2",e.b.x);l.setAttribute("y2",e.b.y)}))}
+ place();
+ const hid={};
+ $("#chips",el).innerHTML=Object.keys(cfg.TIPO).map(t=>`<button class="chip" data-t="${t}"><i class="dot" style="background:${cfg.TIPO[t][1]}"></i>${cfg.TIPO[t][0]}</button>`).join("")+'<button class="chip" id="rs">Quitar selección</button>';
+ $$(".chip[data-t]",el).forEach(b=>b.onclick=()=>{const t=b.dataset.t;hid[t]=!hid[t];b.classList.toggle("off",!!hid[t]);edges.forEach(e=>e.g.style.display=hid[e.t]?"none":"")});
+ let sn=null,se=null;
+ function pick(n,e){sn=n;se=e;paint2()}
+ function paint2(){
+  const nb=new Set();if(sn){nb.add(sn.id);edges.forEach(e=>{if(e.a===sn)nb.add(e.b.id);if(e.b===sn)nb.add(e.a.id)})}
+  if(se){nb.add(se.a.id);nb.add(se.b.id)}
+  const any=sn||se;
+  nodes.forEach(n=>{n.g.classList.toggle("dim",!!any&&!nb.has(n.id));n.g.classList.toggle("sel",sn===n)});
+  edges.forEach(e=>{const on=!any||(sn&&(e.a===sn||e.b===sn))||se===e;e.g.classList.toggle("dim",!on)});
+  const p=$("#gp",el);
+  if(se){p.innerHTML=`<h3>${esc(lab(se.a.c))} ↔ ${esc(lab(se.b.c))}</h3><p><b style="color:${cfg.TIPO[se.t][1]}">${cfg.TIPO[se.t][0]}</b></p><p>${esc(se.x)}</p>`}
+  else if(sn){const rs=edges.filter(e=>e.a===sn||e.b===sn).sort((x,y)=>ORD.indexOf(x.t)-ORD.indexOf(y.t));p.innerHTML=`<h3>${esc(sn.c[1])}</h3>${sn.c[3]?`<p>${esc(sn.c[3])}</p>`:""}<ul>`+rs.map(e=>{const o=e.a===sn?e.b:e.a;return`<li><b>${esc(lab(o.c))}</b> · <span style="color:${cfg.TIPO[e.t][1]}">${cfg.TIPO[e.t][0]}</span>: ${esc(e.x)}</li>`}).join("")+"</ul>"}
+  else p.textContent="Selecciona un personaje o una relación."
+ }
+ $("#rs",el).onclick=()=>pick(null,null);
+ const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+ let drag=null,moved=0;
+ svg.addEventListener("pointerdown",e=>{const g=e.target.closest(".nd");if(!g)return;drag=by[g.dataset.id];moved=0;try{svg.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
+ svg.addEventListener("pointermove",e=>{if(!drag)return;const p=pt(e);moved++;drag.x=Math.max(30,Math.min(W-30,p.x));drag.y=Math.max(30,Math.min(H-40,p.y));place()});
+ svg.addEventListener("pointerup",()=>{if(drag){if(moved<4)pick(drag,null);drag=null}});
+}
+
+const VL=`cranio|Cráneo Rojo|El primer vengador (2011)|Motivación: poder absoluto. Usa el Teseracto y HYDRA porque se cree la «evolución» de la humanidad.
+stane|Stane (Iron Monger)|Iron Man (2008)|Motivación: codicia. Socio de Howard y Tony, traiciona a su protegido para quedarse con la empresa y el negocio de las armas.
+vanko|Vanko (Whiplash)|Iron Man 2 (2010)|Motivación: venganza. Su padre fue apartado por Howard Stark y quiere demostrar que Tony no es invencible.
+blonsky|Blonsky (Abominación)|El increíble Hulk (2008)|Motivación: obsesión por el poder. Soldado que nunca se conforma y se inyecta el suero para igualar a Hulk.
+ross|Ross (general)|El increíble Hulk (2008)|Motivación: control. Quiere capturar a Hulk como arma y no soporta lo que no puede dominar.
+loki|Loki|Thor (2011)|Motivación: reconocimiento. Hijo adoptivo a la sombra de Thor, busca un trono y que lo vean como a un igual.
+thanos|Thanos|Los Vengadores (2012, cameo)|Motivación: equilibrio. Cree que la vida se agotará por la escasez y que borrar a la mitad del universo es un acto de piedad.
+ultron|Ultrón|Vengadores: La era de Ultrón (2015)|Motivación: «paz» a cualquier precio. Nace para proteger el mundo y concluye que la humanidad es la amenaza.
+zemo|Zemo (Barón)|Capitán América: Civil War (2016)|Motivación: venganza. Perdió a su familia en Sokovia y quiere romper a los Vengadores desde dentro.
+killmonger|Erik Killmonger|Pantera Negra (2018)|Motivación: justicia por venganza. Huérfano abandonado, quiere armar a los oprimidos del mundo con la tecnología de Wakanda.
+toomes|Toomes (Buitre)|Spider-Man: Homecoming (2017)|Motivación: supervivencia económica. Su negocio de limpieza se hunde tras Nueva York y vende armas alienígenas.
+mysterio|Mysterio (Quentin Beck)|Spider-Man: Lejos de casa (2019)|Motivación: reconocimiento. Antiguo empleado de Stark que se siente descartado y quiere ser el héroe que el mundo adore.
+hela|Hela|Thor: Ragnarok (2017)|Motivación: el trono. Primogénita borrada de la historia por Odín, quiere recuperar Asgard y conquistar los Nueve Reinos.
+ego|Ego|Guardianes de la Galaxia Vol. 2 (2017)|Motivación: ego absoluto. Un celestial que quiere convertir el universo entero en una extensión de sí mismo.
+ronan|Ronan|Guardianes de la Galaxia (2014)|Motivación: odio ancestral. Fanático kree que quiere destruir Xandar y servir a Thanos.
+malekith|Malekith|Thor: El mundo oscuro (2013)|Motivación: restaurar la oscuridad. Quiere el Éter para devolver el universo a su estado anterior a la luz.
+kaecilius|Kaecilius|Doctor Strange (2016)|Motivación: vencer a la muerte. Cree que Dormammu puede liberar a la humanidad del tiempo y del dolor.
+dormammu|Dormammu|Doctor Strange (2016)|Motivación: devorar mundos. Señor de la Dimensión Oscura, quiere absorber la Tierra.
+wenwu|Wenwu (Mandarín)|Shang-Chi (2021)|Motivación: recuperar a su esposa. Duelo y poder mezclados: usa los Diez Anillos y acaba creyendo que el fin justifica los medios.
+gorr|Gorr|Thor: Love and Thunder (2022)|Motivación: venganza contra los dioses. Su hija muere y su dios lo desprecia; jura exterminarlos a todos.
+namor|Namor|Pantera Negra: Wakanda Forever (2022)|Motivación: proteger a su pueblo. Rey de Talokan, teme que el mundo de la superficie descubra el vibranium del océano.
+agatha|Agatha Harkness|WandaVision (2021)|Motivación: ambición. Bruja que quiere robar el poder de Wanda, la «Bruja Escarlata».
+wanda|Wanda (Bruja Escarlata)|Doctor Strange en el multiverso de la locura (2022)|Motivación: recuperar a sus hijos. El duelo y el Darkhold la llevan a destruir lo que se interponga.
+killian|Killian (Mandarín falso)|Iron Man 3 (2013)|Motivación: resentimiento. Humillado por Tony en el pasado, vende armas con Extremis bajo la máscara del Mandarín.
+pierce|Pierce (HYDRA)|El Soldado de Invierno (2014)|Motivación: control mediante el miedo. Dirige HYDRA desde dentro de SHIELD para imponer «orden» al mundo.
+cross|Cross (Yellowjacket)|Ant-Man (2015)|Motivación: ambición. Discípulo de Hank Pym que quiere vender la tecnología Pym como arma.
+osborn|Norman Osborn (Duende Verde)|Spider-Man: No Way Home (2021)|Motivación: miedo a perder el control. Científico con una doble personalidad que se vuelve violenta.
+octavius|Octavius (Doc Ock)|Spider-Man: No Way Home (2021)|Motivación: su obra. Un científico que perdió el control de su invento y quiere volver a su mundo.
+darbenn|Dar-Benn|The Marvels (2023)|Motivación: reconstruir su mundo. Culpa a Carol de la ruina de Hala y se llevará lo que necesite de otros planetas.
+shangchi|Shang-Chi|Shang-Chi (2021)|Hijo de Wenwu, entrenado como asesino desde niño; huye de su pasado.
+hammer|Hammer (Justin)|Iron Man 2 (2010)|Motivación: rivalidad empresarial. Fabricante de armas que quiere superar a Tony y vender su propia tecnología.
+laufey|Laufey|Thor (2011)|Motivación: venganza. Rey de los Gigantes de Hielo, quiere recuperar lo que Asgard le arrebató.
+rumlow|Rumlow (Crossbones)|El Soldado de Invierno (2014)|Motivación: lealtad a HYDRA y rencor hacia Steve. Agente que termina como mercenario.
+strucker|Strucker (HYDRA)|El Soldado de Invierno (2014, cameo)|Motivación: poder científico. Experimenta con humanos para fortalecer a HYDRA.
+klaue|Klaue|Vengadores: La era de Ultrón (2015)|Motivación: codicia. Contrabandista que roba vibranium y vende armas.
+sterns|Sterns (El Líder)|El increíble Hulk (2008)|Motivación: ambición científica. Su cuerpo muta por la sangre de Hulk y desea el poder.
+ghost|Ghost|Ant-Man y la Avispa (2018)|Motivación: sobrevivir. Su cuerpo se desintegra por un accidente cuántico y busca curarse a toda costa.
+yonrogg|Yon-Rogg|Capitana Marvel (2019)|Motivación: control. Mentor kree que manipula a Carol para ocultarle su pasado.
+ayesha|Ayesha|Guardianes de la Galaxia Vol. 2 (2017)|Motivación: orgullo herido. Líder de los Soberanos, quiere vengarse de los Guardianes.
+highev|Alto Evolucionador|Guardianes de la Galaxia Vol. 3 (2023)|Motivación: perfeccionar la vida. Experimenta con seres vivos, entre ellos Rocket.
+kang|Kang|Ant-Man y la Avispa: Quantumania (2023)|Motivación: conquista. Atrapado en el Reino Cuántico, quiere escapar y dominar.
+quien|Quien Permanece|Loki (2021)|Motivación: evitar una guerra de multiversos. Ha controlado la línea temporal para impedir que otras variantes de Kang se alcen.
+electro|Electro|Spider-Man: Sin camino a casa (2021)|Motivación: ser visto. Se siente ignorado y descubre su poder eléctrico.
+sandman|Sandman|Spider-Man: Sin camino a casa (2021)|Motivación: su hija. Quiere dinero para cuidar de ella.
+lizard|Lizard (Curt Connors)|Spider-Man: Sin camino a casa (2021)|Motivación: ciencia. Un suero lo transforma y cree que puede curar a otros.
+dreykov|Dreykov|Viuda Negra (2021)|Motivación: control. Dirige la Habitación Roja y esclaviza a las Viudas.
+taskmaster|Taskmaster|Viuda Negra (2021)|Motivación: obediencia. Hija de Dreykov, controlada por la fórmula de su padre.
+kro|Kro|Eternals (2021)|Motivación: sobrevivir. Deviante que evoluciona absorbiendo poderes de sus víctimas.
+ikaris|Ikaris|Eternals (2021)|Motivación: lealtad. Cree en el plan de los Celestiales y traiciona a los suyos.
+gravik|Gravik|Secret Invasion (2023)|Motivación: hogar. Líder skrull rebelde que culpa a Fury de abandonarlos.
+karli|Karli Morgenthau|Falcon y el Soldado de Invierno (2021)|Motivación: un mundo sin fronteras. Líder de los Flag-Smashers, usa la violencia.
+walker|Walker (John)|Falcon y el Soldado de Invierno (2021)|Motivación: orgullo y deber. Recibe el escudo del gobierno, pero la presión lo vuelve violento.
+sharon|Sharon Carter|Falcon y el Soldado de Invierno (2021)|Motivación: sobrevivir en el exilio. Se oculta como Power Broker para ganar poder.
+harrow|Harrow (Arthur)|Moon Knight (2022)|Motivación: fe. Quiere liberar a la diosa Ammit para «purificar» el mundo.
+kingpin|Kingpin (Wilson Fisk)|Hawkeye (2021)|Motivación: control. Controla el crimen para dominar Nueva York.
+bullseye|Bullseye|Daredevil: Born Again (2025)|Motivación: violencia. Asesino de puntería infalible.
+kilgrave|Kilgrave|Jessica Jones (Netflix)|Motivación: dominio. Controla mentes para que le obedezcan.
+zeus|Zeus|Thor: Love and Thunder (2022)|Motivación: orgullo. Rey de los dioses, castiga a quien lo desafía.
+cassandra|Cassandra Nova|Deadpool y Lobezno (2024)|Motivación: rencor. Hermana de Charles Xavier, quiere destruir mundos.
+grandmaster|Gran Maestro|Thor: Ragnarok (2017)|Motivación: diversión y poder. Soberano de Sakaar que obliga a luchar a sus prisioneros.
+mordo|Mordo|Doctor Strange (2016)|Motivación: orden. Discípulo que se vuelve enemigo al ver que Strange viola las leyes naturales.
+ebony|Ebony Maw|Vengadores: Infinity War (2018)|Motivación: devoción a Thanos. Fanático de la Orden Negra.
+valentina|Valentina Allegra de Fontaine|Falcon y el Soldado de Invierno (2021)|Motivación: poder. Directora de la CIA que reúne a los Thunderbolts.
+sentry|Sentry (Bob)|Thunderbolts* (2025)|Motivación: miedo a sí mismo. Un poder inmenso e inestable que se vuelve oscuro.
+hood|Hood (Parker Robbins)|Ironheart (2025)|Motivación: poder. Ladrón que pacta con fuerzas oscuras.
+galactus|Galactus|Los 4 Fantásticos: Primeros pasos (2025)|Motivación: alimentarse. Devora planetas para sobrevivir.
+surfer|Silver Surfer (Shalla-Bal)|Los 4 Fantásticos: Primeros pasos (2025)|Motivación: servir a Galactus. Su heraldo, que acaba ayudando a los héroes.
+titania|Titania|She-Hulk: Defensora de héroes (2022)|Motivación: fama. Famosa por su poder, busca protagonismo.
+najma|Najma|Ms. Marvel (2022)|Motivación: volver a su hogar. Quiere usar el poder de Kamala para regresar a su dimensión.
+sersi|Sersi|Eternals (2021)|Eterna que vive entre humanos como arquitecta.
+daredevil|Daredevil (Matt Murdock)|Daredevil (Netflix)|Abogado ciego con sentidos extraordinarios que protege Hell’s Kitchen.
+riri|Riri Williams (Ironheart)|Ironheart (2025)|Joven inventora que fabrica su propia armadura.
+reed|Reed Richards (Mr. Fantástico)|Los 4 Fantásticos: Primeros pasos (2025)|Genio capaz de estirar su cuerpo, líder de los Cuatro Fantásticos.
+moonknight|Moon Knight (Marc Spector)|Moon Knight (2022)|Mercenario con trastorno disociativo, avatar del dios Jonsu.
+kamala|Kamala Khan (Ms. Marvel)|Ms. Marvel (2022)|Adolescente fan de los Vengadores con poderes cósmicos.
+wolverine|Lobezno|Deadpool y Lobezno (2024)|Mutante con garras de adamantium y factor curativo.
+deadpool|Deadpool|Deadpool y Lobezno (2024)|Mercenario bocazas con factor curativo.
+jessica|Jessica Jones|Jessica Jones (Netflix)|Detective privada con superfuerza.
+shehulk|She-Hulk (Jennifer Walters)|She-Hulk: Defensora de héroes (2022)|Abogada que adquiere poderes gamma.`.split("\n").map(s=>s.split("|"));
+const VR=`cranio|steve|nemesis|Quiere usar el Teseracto para dominar el mundo; Steve lo detiene en la Segunda Guerra Mundial.
+stane|tony|personal|Socio y figura paterna de Tony: lo traiciona por codicia y lo ataca con la armadura de Iron Monger.
+vanko|tony|nemesis|Hijo de un científico expulsado por Howard Stark: quiere ver caer al heredero de los Stark.
+blonsky|bruce|nemesis|Obsesionado con ser más fuerte, se transforma en la Abominación para enfrentarse a Hulk.
+ross|bruce|nemesis|Quiere capturar a Hulk como arma y lo persigue sin descanso.
+ross|blonsky|manipula|Ross lo manda tras Hulk y lo empuja a someterse a experimentos.
+loki|thor|personal|Hermanos adoptivos: su rivalidad nace de querer ser reconocido y acaba en una redención.
+loki|tony|nemesis|Invade Nueva York con el cetro; Tony lo enfrenta en la Torre Stark.
+loki|bruce|nemesis|Hulk lo aplasta en la Torre Stark en una de las escenas más recordadas de Los Vengadores.
+thanos|loki|manipula|Le presta el cetro y un ejército chitauri para conquistar la Tierra.
+thanos|ronan|alianza|Ronan busca el orbe para entregarlo a Thanos a cambio de destruir Xandar.
+thanos|gamora|personal|Padre adoptivo: la ama a su manera, pero la sacrifica por la Gema del Alma.
+thanos|nebula|personal|La tortura al compararla con Gamora y le sustituye partes del cuerpo.
+thanos|tony|nemesis|Tony es el primero que se prepara para él; Thanos lo deja malherido en Titán.
+thanos|thor|nemesis|Thor casi lo mata con Stormbreaker; en Endgame es quien lo derrota.
+thanos|strange|nemesis|Strange entrega la Gema del Tiempo al ver el único futuro en el que ganan.
+thanos|steve|nemesis|En el combate final de Endgame, Steve resiste a Thanos con el martillo de Thor.
+ultron|tony|personal|Nace del código de Tony y Bruce con la Gema de la Mente; concluye que la paz exige extinguir a la humanidad.
+ultron|vision|personal|Ultrón quería el cuerpo que se convirtió en Visión; Visión lo vence por compasión hacia la humanidad.
+ultron|wanda|manipula|Usa el odio de Wanda hacia Tony para reclutarla; ella lo abandona al leer su mente.
+zemo|tony|manipula|Le muestra el vídeo de los padres de Tony para enfrentarlo a Steve.
+zemo|steve|manipula|Su plan es dividir a los Vengadores y lo consigue con Civil War.
+zemo|bucky|manipula|Activa al Soldado de Invierno con las palabras de HYDRA para sacar la verdad de Siberia.
+zemo|tchalla|nemesis|T’Challa lo captura y renuncia a su propia venganza.
+killmonger|tchalla|nemesis|Primos con ideas opuestas: tradición contra venganza.
+toomes|peter|nemesis|Traficante de armas alienígenas; Peter frena sus golpes.
+toomes|tony|nemesis|Tony y Damage Control arruinan su negocio; su resentimiento es contra los ricos.
+mysterio|peter|nemesis|Engaña a Peter con ilusiones para ganar fama como héroe.
+mysterio|tony|personal|Fue empleado de Stark y se siente descartado; ahora quiere reemplazarlo.
+hela|thor|nemesis|Hermana de Thor oculta por Odín: quiere el trono y destruye Mjolnir.
+ego|quill|personal|Es su padre biológico: quiere que Peter lo ayude a expandirlo por el universo.
+ronan|quill|nemesis|Ronan quiere el orbe para Thanos; Quill y los Guardianes lo frenan en Xandar.
+ronan|gamora|nemesis|Gamora lo traiciona al ponerse del lado de Quill.
+malekith|thor|nemesis|Quiere usar el Éter para volver a la oscuridad; Thor y Jane lo detienen.
+kaecilius|strange|nemesis|Quiere entregar la Tierra a Dormammu; Strange lo frena.
+dormammu|strange|nemesis|Strange lo atrapa en un bucle temporal hasta que acepta marcharse.
+dormammu|kaecilius|alianza|Dormammu promete eternidad a Kaecilius a cambio de la Tierra.
+wenwu|shangchi|personal|Padre de Shang-Chi, atrapado por el dolor de perder a su esposa.
+gorr|thor|nemesis|Su hija muere y jura exterminar a los dioses; Thor lo enfrenta con Jane.
+gorr|jane|nemesis|Jane, como Mighty Thor, lo combate pese a su enfermedad.
+namor|shuri|nemesis|Quiere atacar la superficie para proteger Talokan; Shuri se enfrenta a él como Pantera Negra.
+agatha|wanda|nemesis|Quiere el poder de Wanda; la espía desde Westview.
+wanda|vision|personal|Su duelo por Visión alimenta la obsesión que acaba en Westview.
+wanda|strange|nemesis|Corrompida por el Darkhold, busca a America Chavez para reunirse con sus hijos.
+killian|tony|nemesis|Rechazado por Tony en el pasado, se hace pasar por el Mandarín con Extremis.
+pierce|steve|nemesis|Quiere gobernar el mundo con el miedo; Steve desmantela HYDRA y SHIELD.
+pierce|fury|nemesis|Intenta eliminarlo cuando Fury sospecha de él.
+pierce|bucky|manipula|Lo usa como su arma durante décadas.
+cross|scott|nemesis|Quiere vender la tecnología Pym como arma; Scott lo detiene.
+cross|hope|nemesis|Aparta a Hank Pym de su empresa; Hope lo enfrenta.
+osborn|peter|nemesis|Peter quiere curarlo, no matarlo.
+octavius|peter|nemesis|Científico que perdió el control de su invento; Peter intenta curarlo.
+darbenn|carol|nemesis|Culpa a Carol de la ruina de Hala.
+ronan|thanos|alianza|Fanático kree al servicio de Thanos.
+hammer|tony|nemesis|Rival empresarial: se alía con Vanko para humillarlo con armaduras propias.
+hammer|vanko|alianza|Lo saca de la cárcel para que construya sus drones.
+laufey|thor|nemesis|Rey de los Gigantes de Hielo: busca venganza contra Asgard.
+laufey|loki|manipula|Loki lo usa para ganarse el favor de Odín.
+rumlow|steve|nemesis|Agente de HYDRA infiltrado; como Crossbones intenta destruir a los Vengadores.
+rumlow|pierce|alianza|Sirve a Pierce dentro de HYDRA.
+strucker|wanda|personal|Experimenta con ella y con Pietro usando el cetro de Loki.
+strucker|pierce|alianza|Dos caras de HYDRA: ciencia y poder.
+klaue|tchalla|nemesis|Contrabandista que roba el vibranium de Wakanda; T’Challa lo persigue.
+klaue|killmonger|alianza|Se alía con Killmonger para entrar en Wakanda; luego lo mata.
+klaue|ultron|alianza|Le vende vibranium para fabricar su cuerpo.
+sterns|bruce|nemesis|Su cuerpo muta con la sangre de Bruce y acaba ambicionando el poder de Hulk.
+sterns|sam|nemesis|Como el Líder, manipula al presidente Ross y se enfrenta a Sam Wilson.
+ross|sam|nemesis|Presidente Ross: se convierte en Hulk Rojo y choca con Sam.
+ghost|scott|nemesis|Quiere la tecnología cuántica para curarse; Scott y Hope acaban ayudándola.
+ghost|hope|nemesis|Lucha con Hope, pero al final la ayudan a estabilizarse.
+yonrogg|carol|manipula|Mentor kree que la manipula para que no recuerde su pasado.
+ayesha|quill|nemesis|Los Soberanos los persiguen por robar baterías: orgullo herido.
+highev|rocket|personal|Creador de Rocket: lo tortura y quiere recuperarlo.
+highev|quill|nemesis|Quiere «perfeccionar» la vida; los Guardianes lo enfrentan.
+kang|scott|nemesis|Conquistador atrapado en el Reino Cuántico: quiere usar a Scott para escapar.
+quien|loki|manipula|Loki y Sylvie deben decidir si lo matan y liberan el multiverso.
+electro|peter|nemesis|Max Dillon: quiere ser visto; Peter intenta ayudarlo.
+sandman|peter|nemesis|Flint Marko: quiere dinero para su hija.
+lizard|peter|nemesis|Curt Connors: un suero lo transforma; Peter intenta curarlo.
+dreykov|natasha|manipula|Dirige la Habitación Roja y controla a las Viudas.
+dreykov|yelena|manipula|La controla con las feromonas de la Habitación Roja.
+taskmaster|natasha|nemesis|Antonia, hija de Dreykov, convertida en máquina de combate.
+kro|sersi|nemesis|Deviante que evoluciona absorbiendo poderes: los Eternos lo enfrentan.
+ikaris|sersi|personal|Su pareja: la traiciona por lealtad a los Celestiales.
+gravik|fury|nemesis|Líder de los Skrulls rebeldes: acusa a Fury de abandonarlos.
+karli|sam|nemesis|Quiere un mundo sin fronteras y usa la violencia; Sam intenta hablar con ella.
+walker|sam|personal|Recibe el escudo del gobierno y choca con Sam.
+walker|bucky|nemesis|Lucha con Bucky cuando mata a un Flag-Smasher.
+sharon|sam|manipula|Sharon Carter, la Power Broker, ha vendido información para mantener su vida de fugitiva.
+harrow|moonknight|nemesis|Quiere liberar a la diosa Ammit; ve a Marc como un obstáculo.
+kingpin|daredevil|nemesis|Fisk quiere controlar Nueva York por el crimen y la política.
+kingpin|clint|nemesis|En Hawkeye, Fisk dirige la banda criminal que enfrentan Clint y Kate.
+bullseye|daredevil|nemesis|Asesino con puntería infalible; Matt debe detenerlo.
+kilgrave|jessica|personal|Control mental: la tortura y la fuerza a servirle.
+zeus|thor|nemesis|Soberano arrogante: quiere castigar a Thor.
+cassandra|wolverine|nemesis|Hermana de Charles Xavier: quiere destruir mundos por rencor.
+cassandra|deadpool|nemesis|Se enfrenta a Deadpool y Lobezno en el Vacío.
+grandmaster|thor|nemesis|Soberano de Sakaar: lo obliga a pelear en su arena.
+grandmaster|bruce|personal|Convierte a Hulk en su campeón.
+mordo|strange|nemesis|Discípulo que se vuelve enemigo al ver que Strange viola las leyes naturales.
+ebony|strange|nemesis|Captura a Strange para arrebatarle la Gema del Tiempo.
+ebony|thanos|manipula|Sigue a Thanos con devoción fanática.
+valentina|yelena|manipula|Directora de la CIA: usa a los Thunderbolts para sus fines.
+valentina|bucky|manipula|Reúne a Bucky y otros antihéroes como sus agentes.
+sentry|yelena|nemesis|Bob: poder inmenso e inestable; Yelena intenta salvarlo.
+hood|riri|nemesis|Parker Robbins busca poder oscuro; Riri lo enfrenta.
+galactus|reed|nemesis|Devorador de mundos: los Cuatro Fantásticos lo detienen.
+surfer|reed|nemesis|Heraldo de Galactus: acaba enfrentándose a los héroes.
+titania|shehulk|nemesis|Quiere protagonismo en la vida pública de Jen.
+najma|kamala|nemesis|Quiere usar el poder de Kamala para volver a su dimensión.
+wanda|steve|alianza|Aliada de Steve en Civil War, mucho antes de su caída como villana.
+wanda|clint|alianza|Clint la trata como una Vengadora y la ayuda a unirse al equipo de Steve.
+wanda|thanos|nemesis|Destruye la Gema de la Mente para detener a Thanos; en Endgame lo enfrenta con todo su poder.`.split("\n").map(s=>s.split("|"));
+const VO=new Set(["loki","wanda","nebula","bucky","ross","ghost","ikaris","walker","sharon","sentry","octavius","agatha","mordo","surfer"]),VH=new Set(["shangchi","sersi","daredevil","riri","reed","moonknight","kamala","wolverine","deadpool","jessica","shehulk"]);
+dd(VR);
+const VT={nemesis:["Némesis / enfrentamiento","#d0453a"],personal:["Vínculo personal o familiar","#e0a030"],alianza:["Aliados","#3aa675"],manipula:["Manipula / manda","#9b6bd6"]};
+B.rel=()=>graph(V.rel,{h:'<h2>Mapa de relaciones</h2><p class="mu">Pulsa un personaje para ver sus conexiones, o una línea para entender la relación. Puedes arrastrar los nodos. Los seis Vengadores originales llevan un aro dorado y están todos conectados entre sí.</p>',CH:CH,R:R,TIPO:TIPO,ring:["tony","steve","thor","bruce","natasha","clint"],rc:"orig"});
+const VMAIN=new Set(["cranio","stane","vanko","blonsky","loki","thanos","ultron","zemo","killmonger","toomes","mysterio","hela","ego","ronan","malekith","kaecilius","dormammu","wenwu","gorr","namor","agatha","wanda","killian","pierce","osborn","octavius","kang","kingpin","dreykov"]);
+const vb=(el,main,W,H,h)=>{const va=new Set(VL.map(v=>v[0]).filter(i=>!VH.has(i)));const X=new Set([...va].filter(i=>VMAIN.has(i)===main));
+ const ok=i=>X.has(i)||!va.has(i);const R2=VR.filter(r=>ok(r[0])&&ok(r[1]));
+ const hs=[...new Set(R2.flatMap(r=>[r[0],r[1]]))].filter(i=>!X.has(i)).map(i=>CI[i]||VL.find(v=>v[0]===i));
+ graph(el,{h:h+'<p class="mu"><b style="color:#2f9e5a">● Héroes y no villanos</b> · <b style="color:#c93b3b">● Villanos</b> · <b style="color:#e08a1e">● Se convierten en villanos o lo son en alguna película</b></p>',CH:VL.filter(v=>X.has(v[0])).concat(hs),R:R2,TIPO:VT,ring:[],rc:"vil",W:W,H:H,col:i=>VO.has(i)?"#e08a1e":va.has(i)?"#c93b3b":"#2f9e5a"})};
+B.vil=()=>vb(V.vil,true,1500,1100,'<h2>Villanos principales</h2><p class="mu">Los grandes antagonistas de cada saga, con sus héroes y su motivación. Pulsa un villano para leer por qué actúa, o una línea para entender la relación. Puedes arrastrar los nodos y desplazarte por el mapa. Los demás villanos están en «Villanos secundarios».</p>');
+B.vil2=()=>vb(V.vil2,false,1800,1300,'<h2>Villanos secundarios</h2><p class="mu">Antagonistas de películas y series con menos peso en la trama general, con sus héroes y motivaciones. Pulsa un villano para leer su motivación o una línea para entender la relación. Puedes arrastrar los nodos y desplazarte por el mapa.</p>');
+
+/* ===== MARATÓN ===== */
+const two=s=>(s||"").split(/(?<=[.!?])\s+/).slice(0,2).join(" ");
+B.mar=function(){
+ const el=V.mar,tot=T.length;
+ let i=store.mi;
+ if(!i||i<1||i>tot){i=1;for(let k=1;k<=tot;k++){if(!isSeen(k)){i=k;break}}}
+ store.mi=i;save();
+ const d=T[i-1],x=X[i-1]||[],px=i>1?(X[i-2]||[]):null;
+ const names=d[3].split(";").map(h=>h.split(":")[0].trim()).filter(Boolean);
+ el.innerHTML=`<h2>Guía de maratón</h2><p class="mu">Sigue el orden cronológico de la historia. La guía solo resume lo que ya has visto, sin destripar lo siguiente.</p>
+ <div class="card"><small class="mu">Paso ${i} de ${tot} · ${d[0]==="p"?"Película":"Serie"} · ${esc(d[2])}</small><div class="stepbar"><div style="width:${100*i/tot}%"></div></div><h3>${esc(d[1])}</h3>
+ ${i>1?`<p><b>Lo último que viste:</b> ${esc(T[i-2][1])}. ${esc(two(px[0]))}</p>`:"<p>Este es el punto de partida: empieza la historia en la Segunda Guerra Mundial.</p>"}
+ <p><b>Personajes que conocerás o verás de nuevo:</b> ${esc(names.join(", "))}.</p>
+ ${x[1]?`<p><b>Ten en mente:</b> ${esc(x[1])}</p>`:""}
+ <div id="mxo"></div><div class="row"><button class="btn" id="mx">¿Hay escenas extra?</button></div>
+ <div class="row"><button class="btn" id="pv"${i===1?" disabled":""}>← Anterior</button><button class="btn pri" id="dn">${isSeen(i)?"Siguiente →":store.redo[i]?"✓ Ya la he vuelto a ver, siguiente":"✓ Ya la vi, siguiente"}</button><button class="btn" id="nx"${i===tot?" disabled":""}>Saltar →</button></div><div class="row"><button class="btn" id="rd">${store.redo[i]?"↻ Por repasar (quitar la marca)":"No me acuerdo: tengo que volver a verla"}</button></div></div>
+ <div class="row"><label>Ir a: <select id="mj">${T.map((t,k)=>`<option value="${k+1}"${k+1===i?" selected":""}>${k+1}. ${esc(t[1])}${isSeen(k+1)?" ✓":store.redo[k+1]?" ↻":""}</option>`).join("")}</select></label><button class="btn" id="fs">Primera sin ver</button></div>`;
+ const go=n=>{store.mi=Math.max(1,Math.min(tot,n));save();B.mar();window.scrollTo(0,0)};
+ $("#mx",el).onclick=()=>{$("#mxo",el).innerHTML=`<div class="fb">${esc(x[2]||"Sin escenas extra destacadas.")}</div>`};
+ $("#pv",el).onclick=()=>go(i-1);
+ $("#nx",el).onclick=()=>go(i+1);
+ $("#rd",el).onclick=()=>{setRedo(i,!store.redo[i]);B.mar()};
+ $("#dn",el).onclick=()=>{if(!isSeen(i))setSeen(i,true);if(i<tot)go(i+1);else B.mar()};
+ $("#mj",el).onchange=e=>go(+e.target.value);
+ $("#fs",el).onclick=()=>{for(let k=1;k<=tot;k++)if(!isSeen(k)){go(k);return}go(1)};
+};
+
+/* ===== INICIO */
+let iniMode="all";
+B.ini=function(){
+ const el=V.ini,tot=T.length;
+ const sn=T.filter((_,k)=>isSeen(k+1)).length,rn=Object.keys(store.redo).filter(k=>store.redo[k]).length;
+ const stars=i=>[1,2,3,4,5].map(n=>`<button data-a="r" data-i="${i}" data-n="${n}" class="${(store.rate[i]||0)>=n?"on":""}" aria-label="${n} estrellas">★</button>`).join("");
+ const tile=k=>{const i=k+1,d=T[k],s=isSeen(i),r=!!store.redo[i];
+  return`<div class="mt${s?" seen":r?" redo":""}"><b>${i}. ${esc(d[1])}</b><small class="mu">${d[0]==="p"?"Película":"Serie"} · ${esc(d[2])}</small><div class="row" style="margin:2px 0"><button class="btn sm" data-a="v" data-i="${i}">${s?"✓ Vista":"Marcar vista"}</button><button class="btn sm" data-a="d" data-i="${i}">${r?"↻ Por repasar":"↻ Repasar"}</button></div><div class="st">${stars(i)}</div></div>`};
+ const rk=T.map((d,k)=>({i:k+1,d,r:store.rate[k+1]||0})).filter(x=>x.r).sort((a,b)=>b.r-a.r||a.i-b.i);
+ const rank=rk.length?'<ol class="rk">'+rk.map(x=>`<li><b>${esc(x.d[1])}</b> <span class="s">${"★".repeat(x.r)}</span><span class="mu">${"☆".repeat(5-x.r)}</span></li>`).join("")+"</ol>":'<div class="card">Aún no hay puntuaciones. Vuelve a «Todas» y puntúa de 1 a 5 estrellas.</div>';
+ el.innerHTML=`<h2>Todas las películas y series</h2><p class="mu"><b>${sn}</b> de ${tot} vistas${rn?` · ${rn} por repasar`:""}. Verde = vista, naranja = por repasar. Puntúa de 1 a 5 estrellas abajo de cada una; pulsa la misma estrella para quitar la nota.</p><div class="chips"><button class="chip${iniMode==="all"?" on":""}" data-m="all">Todas</button><button class="chip${iniMode==="rk"?" on":""}" data-m="rk">Ranking</button></div>`+(iniMode==="rk"?rank:`<div class="pg">${T.map((_,k)=>tile(k)).join("")}</div>`);
+ el.onclick=e=>{const m=e.target.closest("[data-m]");if(m){iniMode=m.dataset.m;B.ini();return}
+  const b=e.target.closest("button[data-a]");if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
+  if(a==="v")setSeen(i,!isSeen(i));else if(a==="d")setRedo(i,!store.redo[i]);else{const n=+b.dataset.n;if(store.rate[i]===n)delete store.rate[i];else store.rate[i]=n;save()}
+  B.ini()};
+};
+
+/* ===== QUÉ VER */
+B.sig=function(){
+ const el=V.sig;store.skip=store.skip||{};
+ const PL=`1|3||Origen de Steve, el Teseracto, Bucky y Peggy; base de toda la saga.
+2|1|1|Serie sobre Peggy; no influye en las tramas posteriores salvo guiños.
+3|2||Presenta a Carol y a Fury; Endgame la usa y The Marvels sigue su historia.
+4|3||Origen de Tony Stark: el corazón de toda la saga.
+5|1|4|Introduce a Natasha y a Rhodey con armadura; se entiende todo sin verla.
+6|1|4|Hulk con otro actor y casi aparte; basta con saber que Bruce se transforma.
+7|3||Origen de Thor y Loki; imprescindible para Los Vengadores.
+8|3|1,4,7|Reúne al equipo, la invasión de Loki y la Gema de la Mente; base de todo lo demás.
+9|1|7,8|Gema de la Realidad y Jane; Ragnarok casi la deja de lado.
+10|1|8|Tony tras Nueva York; Endgame lo resume en una frase.
+11|3|1,8|Bucky como Soldado de Invierno y HYDRA; clave para Civil War.
+12|3||Presenta a los Guardianes y a Thanos a nivel cósmico; necesaria para Infinity War.
+13|2|12|Ego, Yondu y la familia de Quill; aporta emoción, pero Infinity War se entiende sin ella.
+14|1||Serie independiente ambientada en Nueva York; casi sin conexión con las películas.
+15|3|8,11|Nacen Wanda, Visión y Ultrón; imprescindible para Civil War y WandaVision.
+16|2||Presenta a Scott Lang y el Reino Cuántico, claves para Endgame.
+17|3|8,11,15|Los Vengadores se dividen; marca a todos hasta Endgame.
+18|1|17|Historia de Natasha que presenta a Yelena; solo hace falta para Hawkeye y Thunderbolts*.
+19|3|17|T’Challa, Wakanda y Killmonger; fundamental para Infinity War.
+20|2|17,8|Presenta a Peter Parker y su relación con Tony; muy relevante en Infinity War y Endgame.
+21|3|8|Strange y la Gema del Tiempo; imprescindible para Infinity War.
+22|3|7,8,15|Thor y Hulk juntos, Hela y el fin de Asgard; clave para Infinity War.
+23|2|16,17|Aclara cómo funciona el Reino Cuántico; Endgame lo explica, pero aquí se entiende mejor.
+24|3|8,12,15,17,19,20,21,22|El enfrentamiento con Thanos y el chasquido.
+25|3|3,23,24|Cierra la saga del Infinito; casi todo lo posterior parte de aquí.
+26|2|15,25|Etapa de Wanda: imprescindible si quieres ver Doctor Strange 2 o Agatha.
+27|2|11,25|Sam como Capitán América; necesaria para Un nuevo mundo.
+28|2|8,25|Variantes de Loki y multiverso; da contexto a Quantumania y a Deadpool y Lobezno.
+29|3|20,25|Peter tras Endgame; necesaria para Sin camino a casa.
+30|1|25|Historias paralelas animadas; no afectan a la trama principal.
+31|1|25|Presenta a Shang-Chi; se entiende sola y casi no afecta a lo siguiente.
+32|1|25|Historia casi independiente; apenas cambia nada después.
+33|3|21,29|Spider-Man y el multiverso; abre la puerta a muchas cosas posteriores.
+34|2|21,26,33|Wanda y el multiverso; necesita haber visto WandaVision.
+35|1|25|Clint con Kate Bishop; solo hace falta como puente hacia Thunderbolts*.
+36|1||Serie independiente; casi sin conexión con lo demás.
+37|1|25|Presenta a Kamala; solo importa para The Marvels.
+38|1|22,25|Thor, Jane y Gorr; sus consecuencias son pequeñas.
+39|1|25|Comedia independiente; guiños, sin tramas importantes.
+40|1||Especial de terror independiente; omisible.
+41|2|19,25|Duelo por T’Challa, Shuri y Namor; necesaria para Ironheart.
+42|2|23,25,28|Presenta a Kang; hace falta si te interesa el multiverso.
+43|2|12,13,24|Cierra la historia de Rocket y los Guardianes; muy emotiva.
+44|1|3,25|Conspiración skrull de poco impacto posterior.
+45|1|3,26,37|Carol, Monica y Kamala juntas; sin gran impacto posterior.
+46|1|28|Comedia con guiños a la TVA; se entiende sola.
+47|1|26|Continuación de Agatha tras WandaVision; solo para fans de Wanda y Agatha.
+48|2|25,27|Sam como Capitán América, Ross y Hulk Rojo; inicia una nueva etapa.
+49|2|18,27|Yelena, Bucky y Valentina forman equipo; una nueva dinámica de grupo.
+50|1|14|Continúa a Daredevil: Matt y Kingpin; independiente de las demás.
+51|1|41|Riri y su armadura; omisible.
+52|1||Primera familia de Marvel en este universo; se entiende sola.
+53|1|19|Serie corta sobre Wakanda; omisible.
+54|1||Serie independiente; se puede saltar.`.split("\n").map(l=>{const p=l.split("|");return{n:+p[0],lv:+p[1],pre:p[2]?p[2].split(",").map(Number):[],why:p[3]}});
+ const PI={};PL.forEach(p=>PI[p.n]=p);
+ const nm=i=>T[i-1][1],tp=i=>T[i-1][0]==="p"?"Película":"Serie",LV={3:["Imprescindible","#d0453a"],2:["Recomendada","#e0a030"],1:["Prescindible","#3aa675"]};
+ let goal=+store.goal||0,min=1;
+ const clo=g=>{const s=new Set(),st=[g];while(st.length){const i=st.pop();if(s.has(i))continue;s.add(i);PI[i].pre.forEach(x=>st.push(x))}return s};
+ const deps=i=>PL.filter(p=>p.pre.includes(i)).map(p=>p.n);
+ el.innerHTML=`<h2>¿Qué ver ahora?</h2><p class="mu">Sugerencias orientativas según el título al que queréis llegar y lo que ya habéis visto. <b style="color:#d0453a">Imprescindible</b>: trama principal. <b style="color:#e0a030">Recomendada</b>: aporta contexto o un personaje clave. <b style="color:#3aa675">Prescindible</b>: se entiende todo sin verla. Marca como vistas o descártalas con los botones; se guarda en este navegador y se comparte con la guía de maratón.</p><div class="cmpsel"><label>Objetivo: <select id="sg"><option value="0">Elige tu objetivo…</option>${PL.map(p=>`<option value="${p.n}">${p.n}. ${esc(nm(p.n))}</option>`).join("")}</select></label></div><div class="chips" id="sm">${[["1","Todas"],["2","Recomendadas e imprescindibles"],["3","Solo imprescindibles"]].map(m=>`<button class="chip${m[0]==="1"?" on":""}" data-m="${m[0]}">${m[1]}</button>`).join("")}</div><div id="sr"></div>`;
+ const out=$("#sr",el);$("#sg",el).value=String(goal);
+ const draw=()=>{
+  if(!goal){out.innerHTML='<div class="card">Elige arriba el título al que queréis llegar y os diré qué ver antes, qué es prescindible y qué podéis descartar.</div>';return}
+  const todo=goal?[...clo(goal)].sort((a,b)=>a-b):PL.map(p=>p.n);
+  let list=todo.filter(i=>!isSeen(i)&&!store.skip[i]&&(i===goal||PI[i].lv>=min));
+  if(!goal){list=list.filter(i=>PI[i].pre.every(x=>isSeen(x)||store.skip[x]));list.sort((a,b)=>PI[b].lv-PI[a].lv||a-b)}
+  const sk=todo.filter(i=>store.skip[i]&&!isSeen(i)),ns=todo.filter(i=>isSeen(i)).length;
+  const card=i=>{const p=PI[i],un=p.pre.filter(x=>!isSeen(x)&&!store.skip[x]),d=deps(i).filter(x=>!isSeen(x));
+   return`<div class="card"><h3>${i}. ${esc(nm(i))} <small class="mu">${tp(i)} · ${esc(T[i-1][2])}</small>${store.redo[i]?" <b style='color:#e08a1e'>↻ Por repasar</b>":""}</h3><p><b style="color:${LV[p.lv][1]}">${LV[p.lv][0]}</b> · ${esc(p.why)}</p>`+(un.length?`<p class="mu">Antes conviene ver: ${esc(un.map(nm).join(", "))}</p>`:"")+(d.length?`<p class="mu">La necesitan: ${esc(d.slice(0,6).map(nm).join(", "))}${d.length>6?"…":""}</p>`:"")+`<div class="row"><button class="btn pri" data-a="v" data-i="${i}">✓ Ya la hemos visto</button><button class="btn" data-a="s" data-i="${i}">No nos apetece</button></div></div>`};
+  const head=goal?(isSeen(goal)?`<p class="mu">Ya habéis visto «${esc(nm(goal))}».</p>`:`<p class="mu">Para llegar a <b>${esc(nm(goal))}</b> os quedan ${list.length} por ver (${ns} ya vistas). Orden recomendado:</p>`):`<p class="mu">Disponibles ahora, de más a menos importantes (${list.length}):</p>`;
+  out.innerHTML=head+(list.length?list.map(card).join(""):'<div class="card">No hay nada más por sugerir con este filtro.</div>')+(sk.length?'<h3>Descartadas</h3>'+sk.map(i=>{const d=deps(i).filter(x=>!isSeen(x)&&!store.skip[x]);return`<div class="card"><b>${esc(nm(i))}</b><p class="mu">Os perdéis: ${esc(PI[i].why)}${d.length?" Les sirve de base a: "+esc(d.slice(0,6).map(nm).join(", "))+".":""}</p><div class="row"><button class="btn" data-a="r" data-i="${i}">Recuperar</button></div></div>`}).join(""):"")};
+ out.onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==="v"){setSeen(i,true);delete store.skip[i]}else if(a==="s")store.skip[i]=1;else delete store.skip[i];save();draw()};
+ $("#sg",el).onchange=e=>{goal=+e.target.value;store.goal=goal;save();draw()};
+ $$("#sm .chip",el).forEach(b=>b.onclick=()=>{min=+b.dataset.m;$$("#sm .chip",el).forEach(x=>x.classList.toggle("on",x===b));draw()});
+ draw();
+};
+
+show("ini");
+})();
+</script>
+</body></html>
