@@ -114,7 +114,8 @@ mark{background:#ffd54a;color:#000;border-radius:3px;padding:0 2px}
 .charresults .op{margin:0}.charresults small{display:block;color:var(--mu);font-size:.8rem}
 #charquery{width:100%;max-width:560px;font:inherit;padding:11px 13px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--tx)}
 #chardetail h4{margin:18px 0 5px}#chardetail p{margin:5px 0}#chardetail li{margin:7px 0}
-@media(max-width:600px){.authbar form{width:100%}.authbar input{flex:1;min-width:100%}.gw{min-height:420px}}
+#v-cronologia iframe{display:block;width:100%;height:calc(100vh - 150px);min-height:760px;border:0;border-radius:10px;background:var(--card)}
+@media(max-width:600px){.authbar form{width:100%}.authbar input{flex:1;min-width:100%}.gw{min-height:420px}#v-cronologia iframe{height:calc(100vh - 130px);min-height:680px}}
 </style><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -559,11 +560,12 @@ dd(R);
 
 const T=D.filter(d=>d[0]!=="e");
 const N=[];
-const nav=[["ini","Películas y rankings"],["grafo","Grafo de personajes"],["mar","Maratón"],["sig","Qué ver"]];
+const nav=[["ini","Películas y rankings"],["grafo","Grafo de personajes"],["mar","Maratón"],["sig","Qué ver"],["cronologia","Cronología"]];
 $("header").insertAdjacentHTML("afterend",'<nav id="nav">'+nav.map(([k,t])=>`<button data-v="${k}">${t}</button>`).join("")+'<span id="prog"></span><div id="pbw"><div id="pbar"></div></div></nav>');
 $("#nav").insertAdjacentHTML("afterend",'<section class="authbar" id="authbar"><div id="authstatus">Modo local: configura Firebase para compartir los datos entre dispositivos.</div><form id="loginform"><input id="loginemail" type="email" placeholder="Correo autorizado" autocomplete="username"><input id="loginpass" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="btn pri" type="submit">Entrar</button></form><button class="btn" id="logout" style="display:none">Cerrar sesión</button></section>');
-$("#authbar").insertAdjacentHTML("afterend",["ini","grafo","mar","sig"].map(k=>`<section class="v" id="v-${k}" style="display:none"></section>`).join(""));
-const V={};["ini","grafo","mar","sig"].forEach(k=>V[k]=$("#v-"+k));
+$("#authbar").insertAdjacentHTML("afterend",["ini","grafo","mar","sig","cronologia"].map(k=>`<section class="v" id="v-${k}" style="display:none"></section>`).join(""));
+const V={};["ini","grafo","mar","sig","cronologia"].forEach(k=>V[k]=$("#v-"+k));
+const cronTab=$("#nav button[data-v=\"cronologia\"]");if(cronTab)cronTab.style.display="none";
 const ALLOWED=["ariadnacarraleroblanco@gmail.com","cllandrescrespo@gmail.com"];
 const PROFILE={"ariadnacarraleroblanco@gmail.com":"Ariadna","cllandrescrespo@gmail.com":"Carolina"};
 const authStatus=$("#authstatus"),loginForm=$("#loginform"),logoutBtn=$("#logout");
@@ -581,6 +583,9 @@ if(window.MARVEL_FIREBASE_CONFIG&&window.MARVEL_FIREBASE_CONFIG.apiKey){
   auth.onAuthStateChanged(async user=>{
    if(user&&!ALLOWED.includes((user.email||"").toLowerCase())){await auth.signOut();authStatus.textContent="Cuenta no autorizada.";return}
    cloudUser=user?{email:user.email.toLowerCase(),name:PROFILE[user.email.toLowerCase()]}:null;
+   const isCarolina=!!user&&user.email.toLowerCase()==="cllandrescrespo@gmail.com";
+   if(cronTab)cronTab.style.display=isCarolina?"":"none";
+   if(!isCarolina&&currentView==="cronologia")show("ini");
    loginForm.style.display=user?"none":"flex";logoutBtn.style.display=user?"inline-block":"none";
    if(!user){authStatus.textContent="Sesión cerrada. Los cambios locales no se comparten.";return}
    authStatus.textContent="Conectada como "+cloudUser.name+". Sincronizando…";
@@ -606,10 +611,17 @@ function show(v){
  MAPA.forEach(e=>e.style.display="none");
  for(const k in V)V[k].style.display=v===k?"":"none";
  $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
- if(v!=="mapa"&&(!inited[v]||["mar","ini","sig"].includes(v))){inited[v]=1;B[v]()}
+ if(v!=="mapa"&&(!inited[v]||["mar","ini","sig"].includes(v))&&typeof B[v]==="function"){inited[v]=1;B[v]()}
  window.scrollTo(0,0);
 }
 $$("#nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+B.cronologia=function(){
+ const el=V.cronologia;
+ if(!el.dataset.loaded){
+  el.innerHTML='<h2>Mapa cronológico del Universo Marvel</h2><p class="mu">Apartado personal de Carolina. Orden cronológico de películas y series, con tramas, personajes, villanos, relaciones y conceptos clave.</p><iframe title="Mapa cronológico del Universo Marvel" src="cronologia-carolina.html" loading="lazy"></iframe>';
+  el.dataset.loaded="1";
+ }
+};
 
 /* ===== MARCAR COMO VISTO ===== */
 const isSeen=i=>!!store.seen[i];
