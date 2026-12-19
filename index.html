@@ -85,7 +85,7 @@ mark{background:#ffd54a;color:#000;border-radius:3px;padding:0 2px}
 .nd .ini{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 .nd .lb{fill:var(--tx);font-size:12px;text-anchor:middle;pointer-events:none}
 .nd.sel circle{stroke:var(--tx);stroke-width:3.5}
-.nd.orig circle{stroke:#e0a030;stroke-width:4}
+.nd.orig circle{stroke:#e0a030;stroke-width:4}.nd.guard circle{stroke:#9b6bd6;stroke-width:4}.nd.tbolt circle{stroke:#d0453a;stroke-width:4}
 .nd.vil circle{stroke:#d0453a;stroke-width:4}.e-nemesis .v{stroke:#d0453a;stroke-dasharray:6 4}.e-personal .v{stroke:#e0a030}.e-alianza .v{stroke:#3aa675}.e-manipula .v{stroke:#9b6bd6}
 
 .nd.sel circle{stroke:var(--tx);stroke-width:4}
@@ -101,7 +101,7 @@ mark{background:#ffd54a;color:#000;border-radius:3px;padding:0 2px}
 @media (max-width:560px){.cmp2{grid-template-columns:1fr}}
 .pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:10px 0}.mt{border:2px solid var(--ln);border-radius:10px;padding:10px;background:var(--card);display:flex;flex-direction:column;gap:6px}.mt.seen{background:rgba(47,158,90,.22);border-color:#2f9e5a}.mt.redo{background:rgba(224,138,30,.2);border-color:#e08a1e}.mt small{display:block}.st{margin-top:auto}.st button{background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:var(--ln);padding:0 2px}.st button.on{color:#f0b000}.btn.sm{padding:3px 9px;font-size:.8rem}.chip.on{background:var(--tx);color:var(--bg)}.rk li{margin:6px 0}.rk .s{color:#f0b000}
 </style></head><body>
-<header><h1>Mapa conceptual del Universo Marvel</h1><p>Relaciones entre héroes y villanos con sus motivaciones, guía de maratón y recomendador de qué ver. Contiene spoilers.</p></header>
+<header><h1>Mapa conceptual del Universo Marvel</h1><p>Personajes principales y secundarios, villanos principales y secundarios con sus motivaciones, guía de maratón y recomendador de qué ver. Contiene spoilers.</p></header>
 <script>
 const D=[
 ["e","Era 1 · Orígenes (1940s–2012)"],
@@ -376,10 +376,30 @@ const CH=[
 ["hope","Hope van Dyne (Avispa)","Ant-Man (2015)","Hija de científicos, apartada del negocio familiar y marcada por la desaparición de su madre.","Encoge, vuela con alas y dispara rayos.","Disciplina, justicia y rabia contenida.","Abandono familiar.","De hija resentida a heroína en igualdad con Scott.",["Su familia le ocultó la verdad sobre su madre.","Tiene alas y rayos en un traje diminuto.","Pasa de la rabia a la confianza plena."]],
 ["fury","Nick Fury","Iron Man (2010)","Espía veterano que organiza una iniciativa de héroes.","Espionaje y estrategia.","Desconfianza y pragmatismo.","Ha visto demasiadas traiciones y no se fía de nadie.","De organizador a figura retirada que vuelve cuando hace falta.",["Confía solo en sí mismo porque ha visto traicionar a demasiados.","No tiene poderes: tiene información.","Reunió a los héroes de la Tierra."]],
 ["yelena","Yelena Belova","Viuda Negra (2021)","Hermana de familia falsa de Natasha, entrenada como Viuda Negra.","Combate y espionaje.","Sarcasmo, lealtad y desorientación.","Trauma de control mental.","De arma a persona que descubre su propia vida.",["Es la hermana pequeña de una espía famosa.","Es una asesina entrenada, sin poderes.","Culpó a un arquero por la muerte de su hermana."]],
-["pepper","Pepper Potts"],["rhodey","Rhodey"],["peggy","Peggy Carter"],["jane","Jane Foster"],["groot","Groot"]
+["pepper","Pepper Potts"],["rhodey","Rhodey"],["peggy","Peggy Carter"],["jane","Jane Foster"],["groot","Groot"],
+["pietro","Pietro Maximoff (Quicksilver)","Vengadores: La era de Ultrón (2015)","Gemelo de Wanda y huérfano de guerra en Sokovia. HYDRA lo convierte en el hombre más rápido del mundo: corre y reacciona a una velocidad que hace que todo parezca ir a cámara lenta. Se alía con Ultrón por rencor hacia Tony, pero cambia de bando y muere salvando a Clint y a un niño. En WandaVision aparece un falso Pietro: Ralph Bohner, un vecino manipulado por Agatha.","Supervelocidad.","Protector, bromista y desafiante; vive para su hermana.","Rencor contra Tony Stark por las armas que mataron a sus padres.","De aliado de Ultrón a Vengador; su muerte marca a Wanda para siempre."],
+["drax","Drax el Destructor","Guardianes de la Galaxia (2014)","Guerrero que perdió a su mujer y a su hija a manos de Ronan; lo toma todo al pie de la letra y es uno de los pilares del equipo."],
+["mantis","Mantis","Guardianes de la Galaxia Vol. 2 (2017)","Empática que siente las emociones ajenas y puede dormir a quien toca. Servía a Ego, se une a los Guardianes y descubre que es hija de Ego, igual que Quill."],
+["odin","Odín","Thor (2011)","Rey de Asgard y padre de Thor; adoptó a Loki tras la guerra contra los Gigantes de Hielo y le ocultó su origen."],
+["frigga","Frigga","Thor (2011)","Reina de Asgard, madre de Thor y madre adoptiva de Loki; maga y guerrera que muere en Thor: El mundo oscuro."],
+["ramonda","Ramonda","Pantera Negra (2018)","Reina madre de Wakanda y madre de T’Challa y Shuri; consejera de la familia real. Muere en Wakanda Forever."],
+["hank","Hank Pym","Ant-Man (2015)","Científico que descubrió las partículas Pym y fue el primer Ant-Man; padre de Hope y esposo de Janet, a quien dio por perdida en el Reino Cuántico."],
+["janet","Janet van Dyne (Avispa)","Ant-Man y la Avispa (2018)","La primera Avispa: pasó décadas atrapada en el Reino Cuántico hasta que su familia la rescata. Esposa de Hank y madre de Hope."],
+["cassie","Cassie Lang","Ant-Man (2015)","Hija de Scott Lang; de niña adora a su padre y de mayor se convierte en una heroína que cambia de tamaño."],
+["laura","Laura Barton","Vengadores: La era de Ultrón (2015)","Esposa de Clint y madre de sus hijos; mantiene la granja familiar, que sirve de refugio a los Vengadores."],
+["cooper","Cooper Barton","Vengadores: La era de Ultrón (2015)","Hijo mayor de Clint y Laura."],
+["lila","Lila Barton","Vengadores: La era de Ultrón (2015)","Hija de Clint y Laura; su padre le enseña a disparar con arco."],
+["alexei","Red Guardian (Alexei Shostakov)","Viuda Negra (2021)","Supersoldado soviético, el «Capitán América de la URSS». Fue el padre de la familia falsa de Natasha y Yelena en una misión de infiltración y se reconcilia con Yelena en Thunderbolts*."],
+["melina","Melina Vostokoff","Viuda Negra (2021)","Viuda Negra veterana y científica de la Habitación Roja; hizo de madre de Natasha y Yelena en la familia falsa."],
+["morgan","Morgan Stark","Vengadores: Endgame (2019)","Hija de Tony y Pepper, nacida tras el chasquido; su «te quiero tres mil» se convierte en la despedida de su padre."],
+["may","May Parker (tía de Peter)","Capitán América: Civil War (2016)","Tía y tutora de Peter, que lo cría tras la muerte de sus padres y de su tío Ben; es su brújula moral. Muere en No Way Home."],
+["ghost","Ghost (Ava Starr)","Ant-Man y la Avispa (2018)","Su cuerpo se vuelve intangible por un accidente cuántico; antagonista en Ant-Man y la Avispa que acaba controlando su poder y uniéndose a los Thunderbolts."],
+["walker","John Walker (U.S. Agent)","Falcon y el Soldado de Invierno (2021)","Soldado condecorado al que el gobierno entrega el escudo del Capitán América; la presión lo vuelve violento y acaba como U.S. Agent al servicio de Valentina, antes de unirse a los Thunderbolts."],
+["sentry","Sentry (Bob Reynolds)","Thunderbolts* (2025)","Sujeto del programa Sentry de Valentina: un hombre corriente con un poder inmenso e inestable. Su lado oscuro, el Void (Vacío), amenaza con destruirlo todo hasta que los Thunderbolts lo ayudan."]
 ];
 const CI={};CH.forEach(c=>CI[c[0]]=c);
-const lab=c=>{if(c[0]==="quill")return"Quill";return c[1].split(/[ (]/)[0]};
+const LB={quill:"Quill",walker:"Walker",alexei:"Red Guardian"};
+const lab=c=>{if(LB[c[0]])return LB[c[0]];return c[1].split(/[ (]/)[0]};
 const TIPO={amor:["Amor","#e5527a"],familia:["Familia","#e0a030"],amistad:["Amistad / alianza","#3aa675"],mentor:["Mentor","#4a8fe0"],rivalidad:["Rivalidad / conflicto","#d0453a"]};
 const R=[
 ["wanda","steve","amistad","Tras el accidente de Lagos, Steve la defiende; en Civil War ella se pone de su lado y lucha en su equipo."],
@@ -435,7 +455,74 @@ const R=[
 ["steve","clint","amistad","Clint se pone de su lado en Civil War, aunque eso le cueste su libertad y su familia."],
 ["thor","natasha","amistad","Aliados en cada batalla; Thor llora su pérdida tras Endgame."],
 ["thor","clint","amistad","Compañeros desde Nueva York: Thor lo ve como uno de los humanos más valientes."],
-["bruce","clint","amistad","Clint fue de los primeros en confiar en que Bruce podía controlar a Hulk; se reencuentran en la Torre de los Vengadores."]
+["bruce","clint","amistad","Clint fue de los primeros en confiar en que Bruce podía controlar a Hulk; se reencuentran en la Torre de los Vengadores."],
+["wanda","pietro","familia","Gemelos huérfanos de Sokovia: Pietro vive para protegerla y su muerte salvando a Clint la marca para siempre."],
+["pietro","clint","amistad","Pietro cambia de bando y lucha junto a los Vengadores; muere en Sokovia protegiendo a Clint y a un niño de las balas de los robots de Ultrón."],
+["pietro","tony","rivalidad","Pietro culpa a Tony por las armas Stark que mataron a sus padres; se alía con Ultrón por venganza y acaba peleando en su mismo bando."],
+["quill","drax","amistad","Drax se une a Quill en la prisión del Kyln y, tras desconfiar al principio, acaba siendo uno de los compañeros más leales de su equipo."],
+["quill","nebula","amistad","Empiezan como adversarios y terminan como compañeros: Nebula acaba formando parte de la familia que Quill reúne en los Guardianes."],
+["quill","mantis","familia","Medio hermanos: Mantis es hija de Ego, igual que Quill, y se lo cuenta en el especial navideño de los Guardianes."],
+["gamora","drax","amistad","Drax desconfía de ella por ser hija de Thanos; luego acaban luchando juntos contra Ronan y contra Thanos."],
+["gamora","rocket","amistad","Compañeros de huida y de batalla desde la prisión del Kyln, aunque Rocket nunca admite del todo cuánto la aprecia."],
+["gamora","groot","amistad","Groot se sacrifica en la batalla contra Ronan para proteger a Gamora y al resto del equipo."],
+["gamora","mantis","amistad","Compañeras de los Guardianes: Mantis se une al equipo en el Vol. 2, cuando Gamora ya era una de las veteranas."],
+["drax","rocket","amistad","Se pican sin parar —Drax lo toma todo al pie de la letra—, pero pelean juntos en cada misión."],
+["drax","groot","amistad","Aliados desde el Kyln: Drax y Groot son la fuerza bruta del equipo y se respaldan en cada pelea."],
+["drax","nebula","amistad","Pasan de la desconfianza a la alianza; ambos tienen una cuenta pendiente con Thanos."],
+["drax","mantis","amistad","Los mejores amigos del grupo: se complementan —él sin filtros, ella empática— y en el especial navideño viajan juntos a la Tierra a buscar un regalo para Quill."],
+["rocket","nebula","amistad","En Vol. 3 Nebula se une al rescate de Rocket y deja de ser una intrusa para ser familia."],
+["rocket","mantis","amistad","Compañeros del equipo: con su empatía, Mantis percibe el dolor que Rocket esconde tras el sarcasmo."],
+["groot","nebula","amistad","Compañeros de los Guardianes: Nebula pasa de extraña a formar parte de la misma familia que Groot."],
+["groot","mantis","amistad","Mantis conoce a Groot cuando es Baby Groot (Vol. 2) y acaban siendo compañeros de equipo."],
+["nebula","mantis","amistad","Compañeras de equipo: la dulzura de Mantis contrasta con la dureza de Nebula, pero juntas luchan por salvar a Rocket en Vol. 3."],
+["yelena","bucky","amistad","Bucky convence a Yelena y a los suyos de unir fuerzas para detener a Valentina; ella lidera sobre el terreno y él la respalda como veterano."],
+["yelena","alexei","familia","Padre adoptivo e hija de una familia falsa, distanciados desde hace años; se reconcilian durante la misión de los Thunderbolts."],
+["yelena","ghost","amistad","Yelena la persigue como objetivo, pero acaban en el mismo bando, atrapadas en la trampa de Valentina."],
+["yelena","walker","amistad","Se enfrentan al encontrarse en la instalación de Valentina y acaban escapando y luchando juntos."],
+["yelena","sentry","amistad","Yelena protege y consuela a Bob y, al final, se adentra en su mente para salvarlo del Void."],
+["bucky","alexei","amistad","Alexei se empeña en llamar «Thunderbolts» al grupo; Bucky, más escéptico, tiene que acostumbrarse al nombre y a él."],
+["bucky","ghost","amistad","Compañeros del equipo de antihéroes reunido contra Valentina; Ghost aporta sigilo e intangibilidad."],
+["bucky","walker","rivalidad","Su tensión viene de Falcon y el Soldado de Invierno, cuando Walker mató a un Flag-Smasher; ahora tienen que cooperar."],
+["bucky","sentry","amistad","Bucky y el resto del equipo entran en la mente de Bob para ayudarlo a salir del Void."],
+["alexei","ghost","amistad","Compañeros de equipo: Ghost aporta su intangibilidad y Alexei su fuerza de supersoldado en la lucha contra el Void."],
+["alexei","walker","rivalidad","Dos «Capitanes América» rotos, uno soviético y otro del gobierno de EE. UU.: chocan por orgullo, pero acaban luchando juntos."],
+["alexei","sentry","amistad","Alexei y el resto del equipo ayudan a Bob a sobreponerse al Void."],
+["ghost","walker","amistad","Coinciden en la instalación de Valentina y se alían con Yelena y Bob para escapar."],
+["ghost","sentry","amistad","Ghost escapa con Bob de la instalación y luego se une al equipo que intenta salvarlo."],
+["walker","sentry","amistad","Walker huye con Bob de la instalación y luego lucha con el equipo para que no pierda el control."],
+["odin","frigga","familia","Reyes de Asgard, esposos y padres de Thor, que crían también a Loki."],
+["odin","thor","familia","Padre e hijo: Odín destierra a Thor a la Tierra por su arrogancia y le enseña a ser digno del trono."],
+["odin","loki","familia","Padre adoptivo: le oculta su origen de Gigante de Hielo y Loki se siente un reemplazo."],
+["frigga","thor","familia","Madre de Thor: su apoyo constante y su muerte en El mundo oscuro lo marcan."],
+["frigga","loki","familia","Madre adoptiva que le enseñó magia y lo quiere pese a todo; su muerte lo hunde."],
+["shuri","killmonger","familia","Killmonger es primo de Shuri: usurpa el trono de Wakanda y ella cura a su hermano para recuperarlo."],
+["ramonda","tchalla","familia","Reina madre de Wakanda: aconseja y apoya a su hijo T’Challa en el trono."],
+["ramonda","shuri","familia","Madre e hija: la muerte de Ramonda en Wakanda Forever empuja a Shuri al dolor y a la sed de venganza."],
+["ramonda","killmonger","familia","Killmonger es sobrino de su difunto marido, T’Chaka: la familia real que él quiere derrocar es también la de Ramonda."],
+["hank","hope","familia","Padre e hija: tras la desaparición de Janet se distanciaron; acaban reconciliados y Hope hereda el traje de la Avispa."],
+["hank","janet","amor","Esposos reencontrados tras décadas separados: ella estuvo atrapada en el Reino Cuántico."],
+["janet","hope","familia","Madre e hija reencontradas tras décadas; Hope sigue el camino de su madre como la Avispa."],
+["hank","scott","mentor","Hank elige a Scott para heredar el traje de Ant-Man y lo entrena, aunque duda de él al principio."],
+["janet","scott","amistad","Scott vuelve del Reino Cuántico en Ant-Man y la Avispa con un vínculo con Janet, que se comunica a través de él."],
+["scott","cassie","familia","Padre e hija: Scott se esfuerza por ser un buen padre y Cassie crece hasta convertirse en heroína."],
+["cassie","hope","familia","Hope es la pareja de su padre y una figura cercana para Cassie; entran juntas en el Reino Cuántico en Quantumania."],
+["cassie","hank","familia","Hank y Cassie descienden juntos al Reino Cuántico en Quantumania con el resto de la familia."],
+["cassie","janet","familia","En Quantumania Janet es quien mejor conoce el Reino Cuántico y guía a Cassie y a los demás por él."],
+["clint","laura","amor","Esposos: ella mantiene la granja familiar y a los niños mientras él es Vengador; ambos sufren el chasquido."],
+["clint","cooper","familia","Padre e hijo mayor: Cooper se desvanece en el chasquido y regresa con el resto cinco años después."],
+["clint","lila","familia","Padre e hija: Clint le enseña a disparar con arco y ella se desvanece en el chasquido, lo que hunde a su padre."],
+["laura","cooper","familia","Madre e hijo, que viven en la granja que sirve de refugio a los Vengadores."],
+["laura","lila","familia","Madre e hija: comparten con su padre el refugio de la granja familiar."],
+["cooper","lila","familia","Hermanos que crecen en la granja familiar y se desvanecen juntos en el chasquido."],
+["natasha","alexei","familia","Su «padre» en la familia falsa de la misión en Ohio; se reencuentran años después en Viuda Negra."],
+["natasha","melina","familia","Su «madre» en la familia falsa: otra Viuda Negra y científica de la Habitación Roja que colabora para frenar a Dreykov."],
+["yelena","melina","familia","Su «madre» en la familia falsa: junto a Natasha, la ayuda a liberarse del control de la Habitación Roja."],
+["alexei","melina","familia","Se hicieron pasar por un matrimonio en la misión de Ohio y acaban reconectando, a su manera, como familia."],
+["tony","morgan","familia","Padre e hija: Morgan nace tras el chasquido; su «te quiero tres mil» se convierte en la despedida de Tony."],
+["pepper","morgan","familia","Madre e hija: Pepper la cría tras la muerte de Tony."],
+["peter","may","familia","Su tía y tutora desde la muerte de sus padres y de su tío Ben; su muerte en No Way Home lo hace madurar."],
+["carol","tony","amistad","En Endgame Carol rescata a Tony y a Nebula, a la deriva en el espacio, y los trae de vuelta a la Tierra."],
+["carol","nebula","amistad","Carol la rescata en el espacio junto a Tony y luego lucha a su lado en la batalla final."]
 ];
 
 /* ===== BASE ===== */
@@ -445,10 +532,10 @@ dd(R);
 
 const T=D.filter(d=>d[0]!=="e");
 const N=[];
-const nav=[["ini","Inicio"],["rel","Relaciones"],["vil","Villanos principales"],["vil2","Villanos secundarios"],["mar","Maratón"],["sig","¿Qué ver?"]];
+const nav=[["ini","Inicio"],["rel","Personajes principales"],["rel2","Personajes secundarios"],["vil","Villanos principales"],["vil2","Villanos secundarios"],["mar","Maratón"],["sig","¿Qué ver?"]];
 $("header").insertAdjacentHTML("afterend",'<nav id="nav">'+nav.map(([k,t])=>`<button data-v="${k}"${k==="mapa"?' class="on"':""}>${t}</button>`).join("")+'<span id="prog"></span><div id="pbw"><div id="pbar"></div></div></nav>');
-$("#nav").insertAdjacentHTML("afterend",["ini","rel","vil","vil2","mar","sig"].map(k=>`<section class="v" id="v-${k}" style="display:none"></section>`).join(""));
-const V={};["ini","rel","vil","vil2","mar","sig"].forEach(k=>V[k]=$("#v-"+k));
+$("#nav").insertAdjacentHTML("afterend",["ini","rel","rel2","vil","vil2","mar","sig"].map(k=>`<section class="v" id="v-${k}" style="display:none"></section>`).join(""));
+const V={};["ini","rel","rel2","vil","vil2","mar","sig"].forEach(k=>V[k]=$("#v-"+k));
 const MAPA=[];
 const setNh=()=>document.documentElement.style.setProperty("--nh",$("#nav").offsetHeight+"px");
 setNh();addEventListener("resize",setNh);
@@ -484,7 +571,7 @@ function graph(el,cfg){const W=cfg.W||900,H=cfg.H||680,S=W/900;
   nodes.forEach(n=>{n.vx+=(W/2-n.x)*.008;n.vy+=(H/2-n.y)*.008;n.x+=n.vx*.5;n.y+=n.vy*.5;n.vx*=.6;n.vy*=.6;n.x=Math.max(45,Math.min(W-45,n.x));n.y=Math.max(45,Math.min(H-55,n.y))});
  }
  edges.forEach(e=>{const g=mk("g",{class:"eg e-"+e.t});e.v=mk("line",{class:"v"});e.h=mk("line",{class:"hit"});g.append(e.v,e.h);e.g=g;e.h.addEventListener("click",()=>pick(null,e));svg.appendChild(g)});
- nodes.forEach(n=>{const g=mk("g",{class:"nd"+(cfg.ring.includes(n.id)?" "+cfg.rc:"")});g.dataset.id=n.id;const h=hue(n.c[1]);const ci=mk("circle",{r:24,fill:cfg.col?cfg.col(n.id):`hsl(${h} 45% 38%)`});const ini=mk("text",{class:"ini"});ini.textContent=n.c[1].split(/\s+/).filter(w=>/^[A-Za-zÀ-ÿ]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("");const l=mk("text",{class:"lb",y:40});if(S>1)l.style.fontSize="14.5px";l.textContent=lab(n.c);g.append(ci,ini,l);n.g=g;svg.appendChild(g)});
+ nodes.forEach(n=>{const g=mk("g",{class:"nd"+(cfg.rg&&cfg.rg[n.id]?" "+cfg.rg[n.id]:cfg.ring.includes(n.id)?" "+cfg.rc:"")});g.dataset.id=n.id;const h=hue(n.c[1]);const ci=mk("circle",{r:24,fill:cfg.col?cfg.col(n.id):`hsl(${h} 45% 38%)`});const ini=mk("text",{class:"ini"});ini.textContent=n.c[1].split(/\s+/).filter(w=>/^[A-Za-zÀ-ÿ]/.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("");const l=mk("text",{class:"lb",y:40});if(S>1)l.style.fontSize="14.5px";l.textContent=lab(n.c);g.append(ci,ini,l);n.g=g;svg.appendChild(g)});
  function place(){nodes.forEach(n=>n.g.setAttribute("transform",`translate(${n.x},${n.y})`));edges.forEach(e=>[e.v,e.h].forEach(l=>{l.setAttribute("x1",e.a.x);l.setAttribute("y1",e.a.y);l.setAttribute("x2",e.b.x);l.setAttribute("y2",e.b.y)}))}
  place();
  const hid={};
@@ -702,11 +789,27 @@ titania|shehulk|nemesis|Quiere protagonismo en la vida pública de Jen.
 najma|kamala|nemesis|Quiere usar el poder de Kamala para volver a su dimensión.
 wanda|steve|alianza|Aliada de Steve en Civil War, mucho antes de su caída como villana.
 wanda|clint|alianza|Clint la trata como una Vengadora y la ayuda a unirse al equipo de Steve.
-wanda|thanos|nemesis|Destruye la Gema de la Mente para detener a Thanos; en Endgame lo enfrenta con todo su poder.`.split("\n").map(s=>s.split("|"));
+wanda|thanos|nemesis|Destruye la Gema de la Mente para detener a Thanos; en Endgame lo enfrenta con todo su poder.
+ultron|pietro|alianza|Se alía con Ultrón por venganza contra Tony, pero se pasa al bando de los Vengadores al ver su plan de extinción; muere salvando a Clint.
+strucker|pietro|personal|Experimenta con él y con Wanda usando el cetro de Loki, que le da la supervelocidad.`.split("\n").map(s=>s.split("|"));
 const VO=new Set(["loki","wanda","nebula","bucky","ross","ghost","ikaris","walker","sharon","sentry","octavius","agatha","mordo","surfer"]),VH=new Set(["shangchi","sersi","daredevil","riri","reed","moonknight","kamala","wolverine","deadpool","jessica","shehulk"]);
 dd(VR);
 const VT={nemesis:["Némesis / enfrentamiento","#d0453a"],personal:["Vínculo personal o familiar","#e0a030"],alianza:["Aliados","#3aa675"],manipula:["Manipula / manda","#9b6bd6"]};
-B.rel=()=>graph(V.rel,{h:'<h2>Mapa de relaciones</h2><p class="mu">Pulsa un personaje para ver sus conexiones, o una línea para entender la relación. Puedes arrastrar los nodos. Los seis Vengadores originales llevan un aro dorado y están todos conectados entre sí.</p>',CH:CH,R:R,TIPO:TIPO,ring:["tony","steve","thor","bruce","natasha","clint"],rc:"orig"});
+/* Personajes principales y secundarios: mismo patrón que los villanos. Los equipos (Vengadores, Guardianes, Thunderbolts) y las familias están conectados entre sí. */
+const PRIN=new Set(["steve","tony","thor","natasha","bruce","clint","wanda","vision","bucky","sam","peter","strange","tchalla","shuri","killmonger","thanos","loki","carol","quill","gamora","rocket","groot","nebula","drax","mantis","scott","hope"]);
+const AVG=["tony","steve","thor","bruce","natasha","clint"],GUA=["quill","gamora","drax","rocket","groot","nebula","mantis"],TBO=["yelena","bucky","alexei","ghost","walker","sentry"];
+const GRP=[AVG,GUA,TBO,["thor","loki","odin","frigga"],["tchalla","shuri","killmonger","ramonda"],["hank","janet","hope","scott","cassie"],["clint","laura","cooper","lila"],["natasha","yelena","alexei","melina"],["tony","pepper","morgan"],["peter","may"],["wanda","pietro"],["thanos","gamora","nebula"]];
+const same=(a,b)=>GRP.some(g=>g.includes(a)&&g.includes(b));
+const ringOf=(m)=>{const o={};m.forEach(([ids,c])=>ids.forEach(i=>{if(!o[i])o[i]=c}));return o};
+const chg=(el,main,W,H,h,rg)=>{
+ let E;
+ if(main)E=R.filter(r=>PRIN.has(r[0])&&PRIN.has(r[1]));
+ else{E=R.filter(r=>!PRIN.has(r[0])||!PRIN.has(r[1]));const ns=new Set(E.flatMap(r=>[r[0],r[1]]));
+  E=E.concat(R.filter(r=>PRIN.has(r[0])&&PRIN.has(r[1])&&ns.has(r[0])&&ns.has(r[1])&&same(r[0],r[1])))}
+ const ids=new Set(E.flatMap(r=>[r[0],r[1]]));
+ graph(el,{h:h,CH:CH.filter(c=>ids.has(c[0])),R:E,TIPO:TIPO,ring:[],rc:"orig",rg:rg,W:W,H:H,col:main?null:i=>PRIN.has(i)?"#2f6fb5":"#c27a2c"})};
+B.rel=()=>chg(V.rel,true,1500,1100,'<h2>Personajes principales</h2><p class="mu">Pulsa un personaje para ver sus conexiones, o una línea para entender la relación. Puedes arrastrar los nodos y desplazarte por el mapa. Los demás personajes están en «Personajes secundarios».</p><p class="mu"><b style="color:#e0a030">◯ Aro dorado</b>: los seis Vengadores originales, todos conectados entre sí · <b style="color:#9b6bd6">◯ Aro morado</b>: los Guardianes de la Galaxia, todos conectados entre sí · Las familias se unen con línea naranja.</p>',ringOf([[AVG,"orig"],[GUA,"guard"]]));
+B.rel2=()=>chg(V.rel2,false,1800,1300,'<h2>Personajes secundarios</h2><p class="mu">Personajes con menos peso en la trama general. Pulsa un personaje para ver sus conexiones, o una línea para entender la relación. Puedes arrastrar los nodos y desplazarte por el mapa. Los principales aparecen solo para mostrar con quién se relacionan.</p><p class="mu"><b style="color:#c27a2c">● Personaje secundario</b> · <b style="color:#2f6fb5">● Personaje principal</b> · <b style="color:#d0453a">◯ Aro rojo</b>: los Thunderbolts, todos conectados entre sí · Cada familia está conectada entre todos sus miembros (línea naranja).</p>',ringOf([[TBO,"tbolt"]]));
 const VMAIN=new Set(["cranio","stane","vanko","blonsky","loki","thanos","ultron","zemo","killmonger","toomes","mysterio","hela","ego","ronan","malekith","kaecilius","dormammu","wenwu","gorr","namor","agatha","wanda","killian","pierce","osborn","octavius","kang","kingpin","dreykov"]);
 const vb=(el,main,W,H,h)=>{const va=new Set(VL.map(v=>v[0]).filter(i=>!VH.has(i)));const X=new Set([...va].filter(i=>VMAIN.has(i)===main));
  const ok=i=>X.has(i)||!va.has(i);const R2=VR.filter(r=>ok(r[0])&&ok(r[1]));
