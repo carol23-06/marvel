@@ -79,7 +79,7 @@ mark{background:#ffd54a;color:#000;border-radius:3px;padding:0 2px}
 .gw svg{display:block;min-width:760px;width:100%;height:auto;user-select:none}
 .eg .v{stroke-width:2.5;fill:none}
 .eg .hit{stroke:transparent;stroke-width:14;cursor:pointer}
-.e-amor .v{stroke:#e5527a}.e-familia .v{stroke:#e0a030}.e-amistad .v{stroke:#3aa675}.e-mentor .v{stroke:#4a8fe0}.e-rivalidad .v{stroke:#d0453a;stroke-dasharray:6 4}
+.e-amor .v{stroke:#e5527a}.e-familia .v{stroke:#e0a030}.e-amistad .v{stroke:#3aa675}.e-mentor .v{stroke:#4a8fe0}.e-conflicto .v{stroke:#d0453a;stroke-dasharray:6 4}
 .nd{cursor:grab;touch-action:none}
 .nd circle{stroke:var(--ln);stroke-width:2}
 .nd .ini{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}
@@ -428,22 +428,22 @@ const CH=[
 const CI={};CH.forEach(c=>CI[c[0]]=c);
 const LB={quill:"Quill",walker:"Walker",alexei:"Red Guardian"};
 const lab=c=>{if(LB[c[0]])return LB[c[0]];return c[1].split(/[ (]/)[0]};
-const TIPO={amor:["Amor","#e5527a"],familia:["Familia","#e0a030"],amistad:["Amistad / alianza","#3aa675"],mentor:["Mentor","#4a8fe0"],rivalidad:["Rivalidad / conflicto","#d0453a"],nemesis:["Enfrentamiento","#d0453a"],personal:["Vínculo personal o familiar","#e0a030"],alianza:["Alianza","#3aa675"],manipula:["Manipulación / control","#9b6bd6"]};
+const TIPO={amor:["Amor","#e5527a"],familia:["Familia","#e0a030"],amistad:["Amistad / alianza","#3aa675"],mentor:["Mentor","#4a8fe0"],conflicto:["Conflicto","#d0453a"],personal:["Vínculo personal o familiar","#e0a030"],alianza:["Alianza","#3aa675"],manipula:["Manipulación / control","#9b6bd6"]};
 const R=[
 ["wanda","steve","amistad","Tras el accidente de Lagos, Steve la defiende; en Civil War ella se pone de su lado y lucha en su equipo."],
 ["wanda","clint","amistad","Clint la anima en La era de Ultrón a luchar como una Vengadora y, en Civil War, la ayuda a salir del complejo para unirse al equipo de Steve."],
-["wanda","bruce","rivalidad","En La era de Ultrón su magia provoca la furia de Hulk; después son compañeros de equipo."],
+["wanda","bruce","conflicto","En La era de Ultrón su magia provoca la furia de Hulk; después son compañeros de equipo."],
 ["wanda","bucky","amistad","Compañeros en el equipo de Steve en Civil War y aliados en la batalla de Wakanda."],
 ["steve","bucky","amistad","Amigos de infancia: Bucky defendía a Steve cuando era débil y Steve lo salva y lo protege aun convertido en el Soldado de Invierno."],
 ["steve","peggy","amor","Un romance interrumpido por el hielo; la promesa de un baile se cumple al final de Endgame."],
-["steve","tony","rivalidad","Chocan por carácter desde el principio y se rompen en Civil War por la verdad sobre la muerte de los padres de Tony; se reconcilian en Endgame."],
+["steve","tony","conflicto","Chocan por carácter desde el principio y se rompen en Civil War por la verdad sobre la muerte de los padres de Tony; se reconcilian en Endgame."],
 ["steve","sam","amistad","Nace en una conversación de veteranos y acaba con Sam como heredero del escudo."],
 ["steve","natasha","amistad","Ella aprende a confiar en él y llega a cambiar de bando para ayudarlo."],
 ["tony","pepper","amor","De asistente indispensable a pareja y familia; ella es quien lo ve más allá del personaje."],
 ["tony","rhodey","amistad","Mejores amigos; Rhodey pasa de desconfiar de la armadura a ser su compañero más leal."],
 ["tony","peter","mentor","Tony lo recluta y lo trata como a un hijo; Peter busca su aprobación."],
 ["tony","bruce","amistad","«Hermanos de ciencia»: crean juntos a Ultrón y se apoyan mutuamente."],
-["tony","wanda","rivalidad","Wanda lo culpa por las armas que mataron a sus padres; después colaboran con cautela."],
+["tony","wanda","conflicto","Wanda lo culpa por las armas que mataron a sus padres; después colaboran con cautela."],
 ["tony","vision","familia","Creador e hijo: Visión nace de la inteligencia que Tony ayudó a construir."],
 ["tony","fury","mentor","Fury lo recluta para la Iniciativa Vengadores, aunque Tony siempre ha ido por libre."],
 ["tony","strange","amistad","Aliados reticentes: Strange entrega la Gema del Tiempo al ver el único futuro posible."],
@@ -454,14 +454,14 @@ const R=[
 ["natasha","bruce","amor","Un romance tímido: ella lo calma, él teme herirla."],
 ["natasha","yelena","familia","Hermanas de una familia falsa que acaba siendo real."],
 ["natasha","fury","mentor","Fury confía en ella cuando nadie más lo hace."],
-["clint","yelena","rivalidad","Yelena culpa a Clint por la muerte de Natasha hasta conocer la verdad."],
+["clint","yelena","conflicto","Yelena culpa a Clint por la muerte de Natasha hasta conocer la verdad."],
 ["bucky","sam","amistad","Se pelean como una pareja dispar y acaban siendo amigos de confianza."],
-["bucky","tchalla","rivalidad","T’Challa lo persigue para vengarse y renuncia al descubrir que Zemo lo manipuló."],
+["bucky","tchalla","conflicto","T’Challa lo persigue para vengarse y renuncia al descubrir que Zemo lo manipuló."],
 ["wanda","vision","amor","Un amor nacido de la empatía; Wanda lo pierde dos veces."],
-["wanda","strange","rivalidad","Aliados en Westview que acaban enfrentados por el Darkhold."],
+["wanda","strange","conflicto","Aliados en Westview que acaban enfrentados por el Darkhold."],
 ["peter","strange","mentor","Strange lo ayuda y lo castiga con firmeza; el hechizo lo une y lo tensa."],
 ["tchalla","shuri","familia","Hermanos con mucha complicidad; ella lo cura y lo apoya."],
-["tchalla","killmonger","rivalidad","Primos con ideas opuestas: tradición contra venganza."],
+["tchalla","killmonger","conflicto","Primos con ideas opuestas: tradición contra venganza."],
 ["thanos","gamora","familia","Padre e hija adoptiva: la ama, pero la sacrifica por su plan."],
 ["thanos","nebula","familia","Padre que la tortura al compararla con su hermana."],
 ["gamora","nebula","familia","Hermanas rivales que acaban reconciliándose."],
@@ -486,7 +486,7 @@ const R=[
 ["bruce","clint","amistad","Clint fue de los primeros en confiar en que Bruce podía controlar a Hulk; se reencuentran en la Torre de los Vengadores."],
 ["wanda","pietro","familia","Gemelos huérfanos de Sokovia: Pietro vive para protegerla y su muerte salvando a Clint la marca para siempre."],
 ["pietro","clint","amistad","Pietro cambia de bando y lucha junto a los Vengadores; muere en Sokovia protegiendo a Clint y a un niño de las balas de los robots de Ultrón."],
-["pietro","tony","rivalidad","Pietro culpa a Tony por las armas Stark que mataron a sus padres; se alía con Ultrón por venganza y acaba peleando en su mismo bando."],
+["pietro","tony","conflicto","Pietro culpa a Tony por las armas Stark que mataron a sus padres; se alía con Ultrón por venganza y acaba peleando en su mismo bando."],
 ["quill","drax","amistad","Drax se une a Quill en la prisión del Kyln y, tras desconfiar al principio, acaba siendo uno de los compañeros más leales de su equipo."],
 ["quill","nebula","amistad","Empiezan como adversarios y terminan como compañeros: Nebula acaba formando parte de la familia que Quill reúne en los Guardianes."],
 ["quill","mantis","familia","Medio hermanos: Mantis es hija de Ego, igual que Quill, y se lo cuenta en el especial navideño de los Guardianes."],
@@ -510,10 +510,10 @@ const R=[
 ["yelena","sentry","amistad","Yelena protege y consuela a Bob y, al final, se adentra en su mente para salvarlo del Void."],
 ["bucky","alexei","amistad","Alexei se empeña en llamar «Thunderbolts» al grupo; Bucky, más escéptico, tiene que acostumbrarse al nombre y a él."],
 ["bucky","ghost","amistad","Compañeros del equipo de antihéroes reunido contra Valentina; Ghost aporta sigilo e intangibilidad."],
-["bucky","walker","rivalidad","Su tensión viene de Falcon y el Soldado de Invierno, cuando Walker mató a un Flag-Smasher; ahora tienen que cooperar."],
+["bucky","walker","conflicto","Su tensión viene de Falcon y el Soldado de Invierno, cuando Walker mató a un Flag-Smasher; ahora tienen que cooperar."],
 ["bucky","sentry","amistad","Bucky y el resto del equipo entran en la mente de Bob para ayudarlo a salir del Void."],
 ["alexei","ghost","amistad","Compañeros de equipo: Ghost aporta su intangibilidad y Alexei su fuerza de supersoldado en la lucha contra el Void."],
-["alexei","walker","rivalidad","Dos «Capitanes América» rotos, uno soviético y otro del gobierno de EE. UU.: chocan por orgullo, pero acaban luchando juntos."],
+["alexei","walker","conflicto","Dos «Capitanes América» rotos, uno soviético y otro del gobierno de EE. UU.: chocan por orgullo, pero acaban luchando juntos."],
 ["alexei","sentry","amistad","Alexei y el resto del equipo ayudan a Bob a sobreponerse al Void."],
 ["ghost","walker","amistad","Coinciden en la instalación de Valentina y se alían con Yelena y Bob para escapar."],
 ["ghost","sentry","amistad","Ghost escapa con Bob de la instalación y luego se une al equipo que intenta salvarlo."],
@@ -554,7 +554,7 @@ const R=[
 ];
 
 /* ===== BASE ===== */
-const ORD=["amor","familia","personal","amistad","alianza","mentor","manipula","rivalidad","nemesis"];
+const ORD=["amor","familia","personal","amistad","alianza","mentor","manipula","conflicto","conflicto"];
 function dd(L){const m={};for(let k=0;k<L.length;k++){const key=[L[k][0],L[k][1]].sort().join("|");if(m[key]){if(m[key][2]===L[k][2]&&!m[key][3].includes(L[k][3]))m[key][3]+=" "+L[k][3];L.splice(k,1);k--}else m[key]=L[k]}}
 dd(R);
 
@@ -640,10 +640,18 @@ function graph(el,cfg){
  const deleted=edits.deleted||{};
  cfg.CH=(cfg.CH||[]).filter(c=>!deleted[c[0]]);
  const allowed=new Set(cfg.CH.map(c=>c[0]));
- cfg.R=(cfg.R||[]).filter(r=>allowed.has(r[0])&&allowed.has(r[1])).map(r=>{
-   const key=[r[0],r[1]].sort().join("|"),change=(edits.relations||{})[key];
-   return change?[r[0],r[1],change.type||r[2],change.description??r[3]]:r;
+ // Una relación es única por pareja de personajes, independientemente del
+ // orden de los extremos. Así A-B y B-A, o varias relaciones duplicadas,
+ // producen una sola línea en cualquier grafo.
+ const uniqueRelations=new Map();
+ (cfg.R||[]).forEach(r=>{
+   if(!allowed.has(r[0])||!allowed.has(r[1])||r[0]===r[1])return;
+   const pair=[r[0],r[1]].sort().join("|");
+   const change=(edits.relations||{})[pair];
+   const relation=change?[r[0],r[1],change.type||r[2],change.description??r[3]]:r;
+   if(!uniqueRelations.has(pair)||change)uniqueRelations.set(pair,relation);
  });
+ cfg.R=[...uniqueRelations.values()];
  const W=cfg.W||900,H=cfg.H||680,S=W/900;
  el.innerHTML=''+cfg.h+'<div class="graph-tools"><button class="btn" id="zoomout" type="button">− Alejar</button><button class="btn" id="zoomin" type="button">+ Ampliar</button><button class="btn" id="zoomreset" type="button">Restablecer vista</button><span class="mu" id="zoomlabel">100 %</span></div><div class="graph-search"><input id="graphsearch" type="search" list="graphnames" placeholder="Buscar personaje en este grafo…" aria-label="Buscar personaje en el grafo"><datalist id="graphnames"></datalist><button class="btn" id="graphsearchbtn" type="button">Buscar</button></div><div class="chips" id="chips"></div><div class="gw"><svg id="g" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafo de relaciones entre personajes"></svg></div><div class="card" id="gp">Selecciona un personaje o una relación.</div>'+
  (canEdit?'<section class="card graph-editor"><h3>Edición de Carolina</h3><p class="mu">Los cambios se guardan y se sincronizan con Ariadna.</p><label>Personaje <select id="edit-character"><option value="">Selecciona un personaje…</option></select></label> <button class="btn" id="delete-character" type="button">Eliminar personaje</button><hr><label>Relación <select id="edit-relation"><option value="">Selecciona una relación…</option></select></label> <button class="btn" id="modify-relation" type="button">Modificar relación</button><p class="mu">Para reubicar, arrastra cualquier personaje en el mapa; su posición se guardará automáticamente.</p></section>':'');
@@ -936,7 +944,7 @@ peter|bruce|amistad|Peter y Bruce comparten la experiencia de ser héroes con po
 jeangrey|doom|nemesis|Jean Grey forma parte del conjunto de personajes anunciados en esta etapa multiversal.`.split("\n").map(s=>s.split("|"));
 const VO=new Set(["loki","wanda","nebula","bucky","ross","ghost","ikaris","walker","sharon","sentry","octavius","agatha","mordo","surfer"]),VH=new Set(["shangchi","sersi","daredevil","riri","reed","moonknight","kamala","wolverine","deadpool","jessica","shehulk"]);
 dd(VR);
-const VT={nemesis:["Némesis / enfrentamiento","#d0453a"],personal:["Vínculo personal o familiar","#e0a030"],alianza:["Aliados","#3aa675"],manipula:["Manipula / manda","#9b6bd6"]};
+const VT={conflicto:["Némesis / enfrentamiento","#d0453a"],personal:["Vínculo personal o familiar","#e0a030"],alianza:["Aliados","#3aa675"],manipula:["Manipula / manda","#9b6bd6"]};
 /* Personajes principales y secundarios: mismo patrón que los villanos. Los equipos (Vengadores, Guardianes, Thunderbolts) y las familias están conectados entre sí. */
 const PRIN=new Set(["steve","tony","thor","natasha","bruce","clint","wanda","vision","bucky","sam","peter","strange","tchalla","shuri","killmonger","thanos","loki","carol","quill","gamora","rocket","groot","nebula","drax","mantis","scott","hope"]);
 const AVG=["tony","steve","thor","bruce","natasha","clint"],GUA=["quill","gamora","drax","rocket","groot","nebula","mantis"],TBO=["yelena","bucky","alexei","ghost","walker","sentry"];
@@ -1026,6 +1034,9 @@ B.grafo=function(){
  groups.forEach((g,i)=>{const b=document.createElement("button");b.type="button";b.className="btn"+(i===0?" pri":"");b.textContent=g.name;b.dataset.group=g.id;tabs.appendChild(b)});
  function activate(id){
   const g=groups.find(x=>x.id===id)||groups[0];
+  // Conserva la pestaña activa cuando Firebase vuelve a dibujar el grafo
+  // tras guardar una posición o recibir una actualización compartida.
+  store.graphActive=g.id;
   $$("button",tabs).forEach(b=>b.classList.toggle("pri",b.dataset.group===g.id));
   if(g.id==="villains-main"||g.id==="villains-secondary"){
    stage.innerHTML='<div id="team-graph-canvas"></div>';
