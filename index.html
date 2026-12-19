@@ -557,10 +557,6 @@ const ORD=["amor","familia","personal","amistad","alianza","mentor","manipula","
 function dd(L){const m={};for(let k=0;k<L.length;k++){const key=[L[k][0],L[k][1]].sort().join("|");if(m[key]){if(m[key][2]===L[k][2]&&!m[key][3].includes(L[k][3]))m[key][3]+=" "+L[k][3];L.splice(k,1);k--}else m[key]=L[k]}}
 dd(R);
 
-D.push(
-["p","Spider-Man: Brand New Day","2026","Peter Parker/Spider-Man;Frank Castle/Punisher;Bruce Banner/Hulk;Jean Grey","Amenazas criminales y amenaza mutante","Peter–Frank: métodos opuestos; Peter–Bruce: aliados"],
-["p","Vengadores: Doomsday","2026","Victor von Doom/Doctor Doom;Steve Rogers;Thor;Sam Wilson;Bucky Barnes;Shuri;Reed Richards;Sue Storm;Johnny Storm;Ben Grimm;Yelena Belova","Doctor Doom","Doom–Reed: rivalidad; héroes de universos distintos"]
-);
 const T=D.filter(d=>d[0]!=="e");
 const N=[];
 const nav=[["ini","Películas y rankings"],["grafo","Grafo de personajes"],["mar","Maratón"],["sig","Qué ver"]];
