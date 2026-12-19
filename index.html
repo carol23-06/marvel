@@ -109,6 +109,7 @@ mark{background:#ffd54a;color:#000;border-radius:3px;padding:0 2px}
 .gw svg{min-width:1500px;width:100%;height:auto;min-height:950px}
 .graph-tools{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .graph-tools .mu{margin-left:5px}
+.graph-search{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 12px}.graph-search input{flex:1;min-width:220px;max-width:520px;font:inherit;padding:10px 12px;border:1px solid var(--ln);border-radius:9px;background:var(--card);color:var(--tx)}
 .charresults{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:7px;margin:12px 0}
 .charresults .op{margin:0}.charresults small{display:block;color:var(--mu);font-size:.8rem}
 #charquery{width:100%;max-width:560px;font:inherit;padding:11px 13px;border:1px solid var(--ln);border-radius:10px;background:var(--card);color:var(--tx)}
@@ -562,11 +563,11 @@ D.push(
 );
 const T=D.filter(d=>d[0]!=="e");
 const N=[];
-const nav=[["ini","Películas y rankings"],["grafo","Grafo de personajes"],["buscar","Buscar"],["mar","Maratón"],["sig","Qué ver"]];
+const nav=[["ini","Películas y rankings"],["grafo","Grafo de personajes"],["mar","Maratón"],["sig","Qué ver"]];
 $("header").insertAdjacentHTML("afterend",'<nav id="nav">'+nav.map(([k,t])=>`<button data-v="${k}">${t}</button>`).join("")+'<span id="prog"></span><div id="pbw"><div id="pbar"></div></div></nav>');
 $("#nav").insertAdjacentHTML("afterend",'<section class="authbar" id="authbar"><div id="authstatus">Modo local: configura Firebase para compartir los datos entre dispositivos.</div><form id="loginform"><input id="loginemail" type="email" placeholder="Correo autorizado" autocomplete="username"><input id="loginpass" type="password" placeholder="Contraseña" autocomplete="current-password"><button class="btn pri" type="submit">Entrar</button></form><button class="btn" id="logout" style="display:none">Cerrar sesión</button></section>');
-$("#authbar").insertAdjacentHTML("afterend",["ini","grafo","buscar","mar","sig"].map(k=>`<section class="v" id="v-${k}" style="display:none"></section>`).join(""));
-const V={};["ini","grafo","buscar","mar","sig"].forEach(k=>V[k]=$("#v-"+k));
+$("#authbar").insertAdjacentHTML("afterend",["ini","grafo","mar","sig"].map(k=>`<section class="v" id="v-${k}" style="display:none"></section>`).join(""));
+const V={};["ini","grafo","mar","sig"].forEach(k=>V[k]=$("#v-"+k));
 const ALLOWED=["ariadnacarraleroblanco@gmail.com","cllandrescrespo@gmail.com"];
 const PROFILE={"ariadnacarraleroblanco@gmail.com":"Ariadna","cllandrescrespo@gmail.com":"Carolina"};
 const authStatus=$("#authstatus"),loginForm=$("#loginform"),logoutBtn=$("#logout");
@@ -624,11 +625,23 @@ prog();
 
 /* ===== RELACIONES ===== */
 function graph(el,cfg){const W=cfg.W||900,H=cfg.H||680,S=W/900;
- el.innerHTML=''+cfg.h+'<div class="graph-tools"><button class="btn" id="zoomout" type="button">− Alejar</button><button class="btn" id="zoomin" type="button">+ Ampliar</button><button class="btn" id="zoomreset" type="button">Restablecer vista</button><span class="mu" id="zoomlabel">100 %</span></div><div class="chips" id="chips"></div><div class="gw"><svg id="g" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafo completo de relaciones entre personajes"></svg></div><div class="card" id="gp">Selecciona un personaje o una relación.</div>';
+ el.innerHTML=''+cfg.h+'<div class="graph-tools"><button class="btn" id="zoomout" type="button">− Alejar</button><button class="btn" id="zoomin" type="button">+ Ampliar</button><button class="btn" id="zoomreset" type="button">Restablecer vista</button><span class="mu" id="zoomlabel">100 %</span></div><div class="graph-search"><input id="graphsearch" type="search" list="graphnames" placeholder="Buscar personaje en este grafo…" aria-label="Buscar personaje en el grafo"><datalist id="graphnames"></datalist><button class="btn" id="graphsearchbtn" type="button">Buscar</button></div><div class="chips" id="chips"></div><div class="gw"><svg id="g" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafo de relaciones entre personajes"></svg></div><div class="card" id="gp">Selecciona un personaje o una relación.</div>';
  const svg=$("#g",el),NS="http://www.w3.org/2000/svg";if(S>1)svg.style.minWidth=Math.round(W*.7)+"px";
+ let zoom=1,view={x:0,y:0,w:W,h:H};
+ function applyZoom(){view.w=W/zoom;view.h=H/zoom;view.x=(W-view.w)/2;view.y=(H-view.h)/2;svg.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} ${view.h}`);$("#zoomlabel",el).textContent=Math.round(zoom*100)+" %"}
+ function setZoom(z){zoom=Math.max(.45,Math.min(4,z));applyZoom()}
+ $("#zoomin",el).onclick=()=>setZoom(zoom*1.25);
+ $("#zoomout",el).onclick=()=>setZoom(zoom/1.25);
+ $("#zoomreset",el).onclick=()=>{zoom=1;applyZoom()};
  const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
  const nodes=cfg.CH.map((c,k)=>{const a=2*Math.PI*k/cfg.CH.length;return{id:c[0],c,x:W/2+W*.29*Math.cos(a),y:H/2+H*.35*Math.sin(a),vx:0,vy:0}});
  const by={};nodes.forEach(n=>by[n.id]=n);
+ const nameInput=$("#graphsearch",el),nameList=$("#graphnames",el);
+ nameList.innerHTML=nodes.map(n=>`<option value="${esc(n.c[1])}"></option>`).join("");
+ function searchCharacter(){const q=(nameInput.value||"").trim().toLocaleLowerCase("es");if(!q)return;let n=nodes.find(x=>x.c[1].toLocaleLowerCase("es")===q)||nodes.find(x=>x.c[1].toLocaleLowerCase("es").includes(q)||q.includes(x.c[1].toLocaleLowerCase("es")));if(!n){nameInput.setCustomValidity("No se encuentra ese personaje en este grafo.");nameInput.reportValidity();return}nameInput.setCustomValidity("");pick(n,null);zoom=2.15;view.w=W/zoom;view.h=H/zoom;view.x=Math.max(0,Math.min(W-view.w,n.x-view.w/2));view.y=Math.max(0,Math.min(H-view.h,n.y-view.h/2));svg.setAttribute("viewBox",`${view.x} ${view.y} ${view.w} ${view.h}`);$("#zoomlabel",el).textContent=Math.round(zoom*100)+" %";n.g?.scrollIntoView?.({block:"nearest",inline:"nearest"})}
+ $("#graphsearchbtn",el).onclick=searchCharacter;
+ nameInput.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();searchCharacter()}});
+ nameInput.addEventListener("input",()=>nameInput.setCustomValidity(""));
  const edges=cfg.R.map((r,k)=>({k,a:by[r[0]],b:by[r[1]],t:r[2],x:r[3]}));
  for(let it=0;it<170;it++){
   for(let p=0;p<nodes.length;p++)for(let q=p+1;q<nodes.length;q++){const a=nodes[p],b=nodes[q];let dx=a.x-b.x,dy=a.y-b.y;const d2=dx*dx+dy*dy+.01,d=Math.sqrt(d2),f=14000*S*S/d2;dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}
@@ -873,6 +886,15 @@ const VT={nemesis:["Némesis / enfrentamiento","#d0453a"],personal:["Vínculo pe
 /* Personajes principales y secundarios: mismo patrón que los villanos. Los equipos (Vengadores, Guardianes, Thunderbolts) y las familias están conectados entre sí. */
 const PRIN=new Set(["steve","tony","thor","natasha","bruce","clint","wanda","vision","bucky","sam","peter","strange","tchalla","shuri","killmonger","thanos","loki","carol","quill","gamora","rocket","groot","nebula","drax","mantis","scott","hope"]);
 const AVG=["tony","steve","thor","bruce","natasha","clint"],GUA=["quill","gamora","drax","rocket","groot","nebula","mantis"],TBO=["yelena","bucky","alexei","ghost","walker","sentry"];
+// Relaciones explícitas entre cada pareja de los seis Vengadores originales.
+for(let i=0;i<AVG.length;i++)for(let j=i+1;j<AVG.length;j++){
+ const a=AVG[i],b=AVG[j],key=[a,b].sort().join("|");
+ if(!R.some(r=>[r[0],r[1]].sort().join("|")===key)){
+  const names=Object.fromEntries(CH.map(c=>[c[0],c[1]]));
+  R.push([a,b,"alianza",`${names[a]||a} y ${names[b]||b} forman parte del equipo original de los Vengadores y luchan juntos para proteger la Tierra.`]);
+ }
+}
+
 const GRP=[AVG,GUA,TBO,["thor","loki","odin","frigga"],["tchalla","shuri","killmonger","ramonda"],["hank","janet","hope","scott","cassie"],["clint","laura","cooper","lila"],["natasha","yelena","alexei","melina"],["tony","pepper","morgan"],["peter","may"],["wanda","pietro"],["thanos","gamora","nebula"]];
 const same=(a,b)=>GRP.some(g=>g.includes(a)&&g.includes(b));
 const ringOf=(m)=>{const o={};m.forEach(([ids,c])=>ids.forEach(i=>{if(!o[i])o[i]=c}));return o};
@@ -893,6 +915,19 @@ const vb=(el,main,W,H,h)=>{const va=new Set(VL.map(v=>v[0]).filter(i=>!VH.has(i)
 B.vil=()=>vb(V.vil,true,1500,1100,'<h2>Villanos principales</h2><p class="mu">Los grandes antagonistas de cada saga, con sus héroes y su motivación. Pulsa un villano para leer por qué actúa, o una línea para entender la relación. Puedes arrastrar los nodos y desplazarte por el mapa. Los demás villanos están en «Villanos secundarios».</p>');
 B.vil2=()=>vb(V.vil2,false,1800,1300,'<h2>Villanos secundarios</h2><p class="mu">Antagonistas de películas y series con menos peso en la trama general, con sus héroes y motivaciones. Pulsa un villano para leer su motivación o una línea para entender la relación. Puedes arrastrar los nodos y desplazarte por el mapa.</p>');
 
+/* Grafo exclusivo de superhéroes. Se conservan personajes con etapas antagonistas
+   cuando también forman parte del grupo de héroes, como Wanda y Bucky. */
+const HERO_EXCEPTIONS=new Set(["wanda","bucky","loki","nebula","ghost","walker","sharon","agatha"]);
+const VILLAIN_ONLY=new Set(["cranio","stane","vanko","thanos","ultron","zemo","killmonger","toomes","mysterio","hela","ego","ronan","malekith","kaecilius","dormammu","wenwu","gorr","namor","killian","pierce","osborn","octavius","kang","kingpin","dreykov"]);
+const HERO_IDS=new Set(CH.map(c=>c[0]).filter(id=>!VILLAIN_ONLY.has(id)||HERO_EXCEPTIONS.has(id)));
+const HERO_REL=R.filter(r=>HERO_IDS.has(r[0])&&HERO_IDS.has(r[1]));
+B.heroes=()=>{
+ const ids=new Set(HERO_REL.flatMap(r=>[r[0],r[1]]));
+ const nodes=CH.filter(c=>HERO_IDS.has(c[0])&&(ids.has(c[0])||HERO_EXCEPTIONS.has(c[0])));
+ const help='<h2>Grafo de superhéroes</h2><p class="mu">Este mapa muestra únicamente superhéroes y sus relaciones. Incluye también a personajes que han sido antagonistas en alguna etapa, pero que forman parte del grupo de héroes, como Wanda Maximoff y Bucky Barnes. No aparecen los villanos que son exclusivamente antagonistas.</p>';
+ graph(V.heroes,{h:help,CH:nodes,R:HERO_REL,TIPO:TIPO,ring:[],rc:"orig",W:2600,H:1900,col:i=>"#2f6fb5"});
+};
+
 /* ===== GRAFO ÚNICO: héroes, secundarios y antagonistas ===== */
 const ALLREL=[...R,...VR.map(r=>[r[0],r[1],r[2],r[3]])];
 const ALLCH=[...CH,...VL.filter(v=>!CH.some(c=>c[0]===v[0])).map(v=>[v[0],v[1],v[2],v[3]])];
@@ -900,37 +935,22 @@ const present=new Set(ALLCH.map(c=>c[0]));
 ALLREL.forEach(r=>[r[0],r[1]].forEach(id=>{if(!present.has(id)){const known=CI[id]||VL.find(v=>v[0]===id);ALLCH.push(known?[known[0],known[1],known[2],known[3]]:[id,id.replace(/[_-]/g," ").replace(/\b\w/g,c=>c.toUpperCase()),"No especificado","Personaje mencionado en una relación de la base original."]);present.add(id)}}));
 const graphTypes={...TIPO};
 B.grafo=function(){
- const help='<h2>Grafo completo de personajes</h2><p class="mu">Todos los personajes y sus relaciones aparecen en el mismo mapa. Selecciona un nodo para ver sus vínculos o una línea para leer qué relación existe. Arrastra los nodos para reorganizar el mapa. Usa los controles para acercar, alejar y restablecer la vista.</p>';
- graph(V.grafo,{h:help,CH:ALLCH,R:ALLREL,TIPO:graphTypes,ring:[],rc:"orig",W:4200,H:3000});
-};
-
-/* ===== BUSCADOR DE PERSONAJES ===== */
-B.buscar=function(){
- const el=V.buscar;
- const norm=v=>String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
- const all=ALLCH.map(c=>({id:c[0],name:c[1],origin:c[2]||"No especificado",bio:c[3]||"",powers:c[4]||"",personality:c[5]||"",flaws:c[6]||"",arc:c[7]||""}));
- const titleHits=(id,name)=>T.filter(d=>norm(d[1]+" "+d[3]+" "+d[4]+" "+d[5]).includes(norm(name.split("(")[0].trim()))||norm(d[3]).includes(norm(id))).map(d=>d[1]);
- el.innerHTML='<h2>Buscar personajes</h2><p class="mu">Busca por nombre, alias o identidad. La ficha reúne origen, personalidad, defectos, poderes, evolución y todas las relaciones registradas en el grafo.</p><input id="charquery" type="search" placeholder="Ej.: Spider-Man, Wanda, Doctor Doom…"><div id="charresults" class="charresults"></div><div id="chardetail" class="card">Escribe un nombre y selecciona un personaje.</div>';
- const inp=$("#charquery",el),results=$("#charresults",el),detail=$("#chardetail",el);
- const pick=c=>{
-  const rel=ALLREL.filter(r=>r[0]===c.id||r[1]===c.id),byId=Object.fromEntries(ALLCH.map(x=>[x[0],x]));
-  const appearances=titleHits(c.id,c.name);
-  detail.innerHTML=`<h3>${esc(c.name)}</h3><p class="mu">Primera aparición / origen registrado: ${esc(c.origin)}</p>
-  <h4>Origen e historia</h4><p>${esc(c.bio||"La base original no contiene una biografía ampliada.")}</p>
-  <h4>Poderes y habilidades</h4><p>${esc(c.powers||"No se detallan poderes específicos en la base original.")}</p>
-  <h4>Personalidad</h4><p>${esc(c.personality||"No hay un perfil de personalidad independiente registrado.")}</p>
-  <h4>Defectos y conflictos</h4><p>${esc(c.flaws||"No hay defectos específicos documentados en la base original.")}</p>
-  <h4>Evolución del personaje</h4><p>${esc(c.arc||"La base original no describe una evolución completa para este personaje.")}</p>
-  <h4>Relaciones (${rel.length})</h4>${rel.length?'<ul>'+rel.map(r=>{const other=byId[r[0]===c.id?r[1]:r[0]],type=graphTypes[r[2]]||["Relación","var(--mu)"];return `<li><b>${esc(other?other[1]:(r[0]===c.id?r[1]:r[0]))}</b> · <span>${esc(type[0])}</span>: ${esc(r[3])}</li>`}).join("")+'</ul>':'<p class="mu">No hay relaciones registradas para este personaje.</p>'}
-  <h4>Películas y series relacionadas</h4><p>${appearances.length?esc([...new Set(appearances)].join(" · ")):"La base no identifica títulos adicionales."}</p>`;
+ const el=V.grafo;
+ el.innerHTML='<div class="graph-tabs"><button type="button" class="btn pri" data-graph="full">Grafo completo</button><button type="button" class="btn" data-graph="heroes">Superhéroes</button><button type="button" class="btn" data-graph="vil">Villanos principales</button><button type="button" class="btn" data-graph="vil2">Villanos secundarios</button></div><div id="graph-full"></div><div id="graph-heroes" style="display:none"></div><div id="graph-vil" style="display:none"></div><div id="graph-vil2" style="display:none"></div>';
+ V.grafoFull=$("#graph-full",el); V.heroes=$("#graph-heroes",el); V.vil=$("#graph-vil",el); V.vil2=$("#graph-vil2",el);
+ const render={
+  full:()=>{const help='<h2>Grafo completo de personajes</h2><p class="mu">Todos los personajes y sus relaciones aparecen en el mismo mapa. Selecciona un nodo para ver sus vínculos o una línea para leer qué relación existe. Arrastra los nodos para reorganizar el mapa. Usa los controles para acercar, alejar y restablecer la vista.</p>';graph(V.grafoFull,{h:help,CH:ALLCH,R:ALLREL,TIPO:graphTypes,ring:[],rc:"orig",W:4200,H:3000})},
+  heroes:()=>B.heroes(),
+  vil:()=>B.vil(),
+  vil2:()=>B.vil2()
  };
- const draw=()=>{
-  const q=norm(inp.value.trim()),found=all.filter(c=>!q||norm(Object.values(c).join(" ")).includes(q)).slice(0,50);
-  results.innerHTML=found.length?found.map(c=>`<button class="op" data-id="${esc(c.id)}">${esc(c.name)} <small>${esc(c.origin)}</small></button>`).join(""):'<p class="mu">No se han encontrado personajes.</p>';
+ const activate=k=>{
+  for(const key of ["full","heroes","vil","vil2"])$("#graph-"+key,el).style.display=key===k?"":"none";
+  $$(".graph-tabs button",el).forEach(b=>{b.classList.toggle("pri",b.dataset.graph===k)});
+  if(!el.dataset.graphReady || el.dataset.graphCurrent!==k){render[k]();el.dataset.graphReady="1";el.dataset.graphCurrent=k}
  };
- inp.addEventListener("input",draw);
- results.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b){const c=all.find(x=>x.id===b.dataset.id);if(c)pick(c)}});
- draw();
+ $$(".graph-tabs button",el).forEach(b=>b.onclick=()=>activate(b.dataset.graph));
+ activate("full");
 };
 
 /* ===== MARATÓN ===== */
